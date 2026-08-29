@@ -1,0 +1,8639 @@
+/* =========================================================
+   TIGERVIEW - GLOBAL DESIGN SYSTEM
+   Shared across all pages
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Brand */
+  --tv-primary: #1769e0;
+  --tv-primary-hover: #1259c4;
+  --tv-primary-light: #eef5ff;
+
+  /* Sidebar */
+  --tv-sidebar: #06264d;
+  --tv-sidebar-dark: #031c3a;
+  --tv-sidebar-hover: #0b376b;
+
+  /* Background */
+  --tv-background: #f5f8fc;
+  --tv-surface: #ffffff;
+
+  /* Text */
+  --tv-text: #17233c;
+  --tv-text-secondary: #64748b;
+  --tv-text-muted: #94a3b8;
+
+  /* Borders */
+  --tv-border: #e3e9f1;
+  --tv-border-light: #edf1f5;
+
+  /* Status */
+  --tv-success: #16a34a;
+  --tv-success-bg: #ecfdf3;
+
+  --tv-danger: #dc2626;
+  --tv-danger-bg: #fff1f2;
+
+  --tv-warning: #d97706;
+  --tv-warning-bg: #fff7ed;
+
+  /* Radius */
+  --tv-radius-sm: 6px;
+  --tv-radius-md: 8px;
+  --tv-radius-lg: 10px;
+
+  /* Shadows */
+  --tv-shadow: 0 2px 10px rgba(15, 35, 70, 0.05);
+
+  --tv-shadow-hover: 0 5px 18px rgba(15, 35, 70, 0.08);
+
+  /* Layout */
+  --tv-sidebar-width: 240px;
+  --tv-header-height: 76px;
+}
+
+/* =========================================================
+   BASE
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: var(--tv-background);
+  color: var(--tv-text);
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  min-height: 100vh;
+}
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+========================================================= */
+
+/* Chrome / Edge / Safari */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Firefox */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* =========================================================
+   APP LAYOUT
+========================================================= */
+
+.tv-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.tv-sidebar {
+  width: var(--tv-sidebar-width);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  background: linear-gradient(
+    180deg,
+    var(--tv-sidebar) 0%,
+    var(--tv-sidebar-dark) 100%
+  );
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 1000;
+
+  transition: transform 0.25s ease;
+}
+
+/* Brand */
+
+.tv-brand {
+  height: 76px;
+
+  padding: 15px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tv-brand-logo {
+  width: 38px;
+  height: 38px;
+
+  border: 2px solid #6da9ff;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 17px;
+}
+
+.tv-brand-name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tv-brand-subtitle {
+  margin-top: 2px;
+
+  color: #9fb5d0;
+
+  font-size: 10px;
+}
+
+/* Sidebar content */
+
+.tv-sidebar-content {
+  flex: 1;
+
+  padding: 18px 10px;
+
+  overflow-y: auto;
+}
+
+/* Menu section */
+
+.tv-menu-section {
+  margin-bottom: 21px;
+}
+
+.tv-menu-title {
+  padding: 0 11px;
+
+  margin-bottom: 6px;
+
+  color: #8098b5;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.7px;
+}
+
+/* Menu item */
+
+.tv-menu-item {
+  height: 40px;
+
+  padding: 0 12px;
+
+  margin-bottom: 3px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  border-radius: var(--tv-radius-md);
+
+  color: #d8e3f0;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tv-menu-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+}
+
+.tv-menu-item.active {
+  background: var(--tv-primary);
+  color: white;
+
+  box-shadow: 0 3px 10px rgba(23, 105, 224, 0.25);
+}
+
+.tv-menu-icon {
+  width: 19px;
+
+  display: flex;
+  justify-content: center;
+
+  font-size: 15px;
+}
+
+/* Sidebar footer */
+
+.tv-sidebar-footer {
+  padding: 15px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tv-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tv-user-avatar {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: #e8f1ff;
+  color: var(--tv-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tv-user-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tv-user-role {
+  margin-top: 1px;
+
+  font-size: 10px;
+  color: #9fb4cf;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.tv-main {
+  margin-left: var(--tv-sidebar-width);
+
+  width: calc(100% - var(--tv-sidebar-width));
+
+  min-height: 100vh;
+}
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.tv-header {
+  height: var(--tv-header-height);
+
+  background: var(--tv-surface);
+
+  border-bottom: 1px solid var(--tv-border);
+
+  padding: 0 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tv-header-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.tv-page-title {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.tv-breadcrumb {
+  display: flex;
+  gap: 7px;
+
+  margin-top: 3px;
+
+  color: var(--tv-text-secondary);
+
+  font-size: 11px;
+}
+
+.tv-breadcrumb span:first-child {
+  color: var(--tv-primary);
+}
+
+/* Mobile menu */
+
+.tv-mobile-menu {
+  display: none;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--tv-border);
+
+  background: white;
+
+  border-radius: var(--tv-radius-md);
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+/* Header right */
+
+.tv-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tv-header-icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #52627a;
+
+  cursor: pointer;
+
+  position: relative;
+}
+
+.tv-notification {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 15px;
+  height: 15px;
+
+  background: var(--tv-primary);
+
+  color: white;
+
+  border-radius: 50%;
+
+  font-size: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-admin-profile {
+  margin-left: 5px;
+
+  padding-left: 13px;
+
+  border-left: 1px solid var(--tv-border);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.tv-content {
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+
+  padding: 24px 26px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.tv-card {
+  background: var(--tv-surface);
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: var(--tv-radius-lg);
+
+  box-shadow: var(--tv-shadow);
+}
+
+/* =========================================================
+   PAGE HEADER CARD
+========================================================= */
+
+.tv-page-card {
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 14px;
+}
+
+.tv-page-card-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.tv-page-icon {
+  width: 46px;
+  height: 46px;
+
+  border-radius: 9px;
+
+  background: var(--tv-primary-light);
+  color: var(--tv-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+}
+
+.tv-page-card h2 {
+  font-size: 17px;
+  font-weight: 650;
+
+  margin-bottom: 3px;
+}
+
+.tv-page-card p {
+  color: var(--tv-text-secondary);
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.tv-btn {
+  height: 38px;
+
+  padding: 0 15px;
+
+  border-radius: var(--tv-radius-md);
+
+  border: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.tv-btn-primary {
+  background: var(--tv-primary);
+  color: white;
+
+  box-shadow: 0 3px 8px rgba(23, 105, 224, 0.18);
+}
+
+.tv-btn-primary:hover {
+  background: var(--tv-primary-hover);
+}
+
+.tv-btn-outline {
+  background: white;
+
+  border: 1px solid var(--tv-border);
+
+  color: var(--tv-text);
+}
+
+.tv-btn-outline:hover {
+  border-color: var(--tv-primary);
+  color: var(--tv-primary);
+}
+
+.tv-btn-danger {
+  background: white;
+
+  border: 1px solid #fecaca;
+
+  color: var(--tv-danger);
+}
+
+.tv-btn-danger:hover {
+  background: var(--tv-danger-bg);
+}
+
+/* =========================================================
+   FILTER / SEARCH
+========================================================= */
+
+.tv-filter-card {
+  padding: 15px 18px;
+
+  margin-bottom: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.tv-search {
+  width: 380px;
+
+  position: relative;
+}
+
+.tv-search input {
+  width: 100%;
+  height: 38px;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: var(--tv-radius-md);
+
+  padding: 0 13px 0 37px;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  color: var(--tv-text);
+
+  background: white;
+}
+
+.tv-search input:focus {
+  border-color: var(--tv-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.07);
+}
+
+.tv-search-icon {
+  position: absolute;
+
+  left: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.tv-select {
+  height: 38px;
+
+  min-width: 160px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: var(--tv-radius-md);
+
+  background: white;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  outline: none;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.tv-table-card {
+  overflow: hidden;
+}
+
+.tv-table-wrapper {
+  overflow-x: auto;
+}
+
+.tv-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  min-width: 850px;
+}
+
+.tv-table thead {
+  background: #fafbfd;
+}
+
+.tv-table th {
+  padding: 14px 18px;
+
+  border-bottom: 1px solid var(--tv-border);
+
+  color: #334155;
+
+  text-align: left;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.tv-table td {
+  padding: 16px 18px;
+
+  border-bottom: 1px solid var(--tv-border-light);
+
+  font-size: 12px;
+
+  color: var(--tv-text);
+
+  vertical-align: middle;
+}
+
+.tv-table tbody tr {
+  transition: background 0.12s ease;
+}
+
+.tv-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.tv-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   ROLE
+========================================================= */
+
+.tv-role-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tv-role-avatar {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+
+  background: var(--tv-primary-light);
+
+  color: var(--tv-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+}
+
+.tv-role-name {
+  color: var(--tv-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tv-description {
+  max-width: 290px;
+
+  color: var(--tv-text-secondary);
+
+  font-size: 12px;
+
+  line-height: 1.45;
+}
+
+/* =========================================================
+   USER COUNT
+========================================================= */
+
+.tv-user-count {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 7px;
+
+  background: var(--tv-primary-light);
+
+  color: var(--tv-primary);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.tv-user-count small {
+  margin-top: -2px;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.tv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tv-status::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+}
+
+.tv-status-active {
+  background: var(--tv-success-bg);
+  color: var(--tv-success);
+}
+
+.tv-status-active::before {
+  background: var(--tv-success);
+}
+
+.tv-status-inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.tv-status-inactive::before {
+  background: #64748b;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.tv-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tv-icon-btn {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 7px;
+
+  background: white;
+
+  border: 1px solid var(--tv-border);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  transition: all 0.15s ease;
+}
+
+.tv-icon-btn-edit {
+  color: var(--tv-primary);
+}
+
+.tv-icon-btn-edit:hover {
+  background: var(--tv-primary-light);
+
+  border-color: #bfdbfe;
+}
+
+.tv-icon-btn-delete {
+  color: var(--tv-danger);
+
+  border-color: #fecaca;
+}
+
+.tv-icon-btn-delete:hover {
+  background: var(--tv-danger-bg);
+}
+
+/* =========================================================
+   TABLE FOOTER
+========================================================= */
+
+.tv-table-footer {
+  padding: 13px 18px;
+
+  border-top: 1px solid var(--tv-border);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tv-results {
+  color: var(--tv-text-secondary);
+
+  font-size: 11px;
+}
+
+.tv-pagination {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tv-page-btn {
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid var(--tv-border);
+
+  background: white;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-size: 11px;
+
+  color: #475569;
+}
+
+.tv-page-btn:hover {
+  border-color: var(--tv-primary);
+  color: var(--tv-primary);
+}
+
+.tv-page-btn.active {
+  background: var(--tv-primary);
+  color: white;
+
+  border-color: var(--tv-primary);
+}
+.tv-page-btn:disabled {
+  background: #f8fafc;
+  border-color: #e5eaf0;
+  color: #b7c2d0;
+  cursor: not-allowed;
+}
+/* =========================================================
+   INFO CARD
+========================================================= */
+
+.tv-info-card {
+  margin-top: 14px;
+
+  padding: 14px 17px;
+
+  background: #eef6ff;
+
+  border: 1px solid #d9e9ff;
+
+  border-radius: var(--tv-radius-lg);
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.tv-info-icon {
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #dcecff;
+
+  color: var(--tv-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tv-info-card strong {
+  font-size: 11px;
+  color: #174c8f;
+}
+
+.tv-info-card p {
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  color: #526d91;
+}
+
+/* =========================================================
+   MOBILE OVERLAY
+========================================================= */
+
+.tv-sidebar-overlay {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  z-index: 900;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  :root {
+    --tv-sidebar-width: 220px;
+  }
+
+  .tv-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .tv-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .tv-sidebar-overlay.active {
+    display: block;
+  }
+
+  .tv-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .tv-mobile-menu {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tv-content {
+    padding: 20px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .tv-header {
+    height: 68px;
+
+    padding: 0 15px;
+  }
+
+  .tv-page-title {
+    font-size: 18px;
+  }
+
+  .tv-breadcrumb {
+    display: none;
+  }
+
+  .tv-header-icon {
+    display: none;
+  }
+
+  .tv-admin-profile {
+    margin-left: 0;
+    padding-left: 8px;
+
+    border-left: none;
+  }
+
+  .tv-admin-profile .tv-profile-details {
+    display: none;
+  }
+
+  .tv-content {
+    padding: 15px;
+  }
+
+  /* Page card */
+
+  .tv-page-card {
+    padding: 16px;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .tv-page-card h2 {
+    font-size: 16px;
+  }
+
+  .tv-page-card p {
+    font-size: 11px;
+  }
+
+  .tv-page-icon {
+    width: 42px;
+    height: 42px;
+
+    font-size: 17px;
+  }
+
+  /* Filters */
+
+  .tv-filter-card {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    padding: 13px;
+  }
+
+  .tv-search {
+    width: 100%;
+  }
+
+  .tv-select {
+    width: 100%;
+  }
+
+  /* Table → cards */
+
+  .tv-table-wrapper {
+    overflow: visible;
+  }
+
+  .tv-table,
+  .tv-table thead,
+  .tv-table tbody,
+  .tv-table tr,
+  .tv-table td {
+    display: block;
+  }
+
+  .tv-table {
+    min-width: 0;
+  }
+
+  .tv-table thead {
+    display: none;
+  }
+
+  .tv-table tbody tr {
+    padding: 15px;
+
+    border-bottom: 1px solid var(--tv-border);
+  }
+
+  .tv-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .tv-table td {
+    padding: 6px 0;
+
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+  }
+
+  .tv-table td::before {
+    content: attr(data-label);
+
+    min-width: 75px;
+
+    color: var(--tv-text-secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .tv-table td.tv-role-cell {
+    display: block;
+
+    padding-bottom: 10px;
+  }
+
+  .tv-table td.tv-role-cell::before {
+    display: none;
+  }
+
+  .tv-description {
+    max-width: 220px;
+
+    text-align: right;
+  }
+
+  .tv-actions {
+    justify-content: flex-end;
+  }
+
+  /* Footer */
+
+  .tv-table-footer {
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .tv-pagination {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+  .tv-content {
+    padding: 10px;
+  }
+
+  .tv-page-card {
+    flex-direction: column;
+  }
+
+  .tv-page-card > .tv-btn {
+    width: 100%;
+  }
+
+  .tv-info-card {
+    align-items: flex-start;
+  }
+
+  .tv-page-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* =========================================================
+   TIGERVIEW LOGIN PAGE
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --login-primary: #1769e0;
+  --login-primary-hover: #1259c4;
+
+  --login-navy: #06264d;
+  --login-navy-dark: #031c3a;
+
+  --login-background: #f5f8fc;
+
+  --login-text: #17233c;
+  --login-text-secondary: #64748b;
+  --login-text-muted: #94a3b8;
+
+  --login-border: #dce4ee;
+
+  --login-danger: #dc2626;
+  --login-danger-bg: #fff1f2;
+
+  --login-radius: 10px;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: var(--login-background);
+
+  color: var(--login-text);
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.login-page {
+  min-height: 100vh;
+
+  display: flex;
+
+  background: #f5f8fc;
+
+  padding: 18px;
+}
+
+/* =========================================================
+   LEFT INFORMATION PANEL
+========================================================= */
+
+.login-info-panel {
+  width: 48%;
+
+  min-height: calc(100vh - 36px);
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 14px 0 0 14px;
+
+  background: linear-gradient(135deg, #041d3b 0%, #062b57 55%, #0b3d76 100%);
+
+  color: white;
+}
+
+/*
+    Subtle medical imaging background.
+*/
+
+.login-info-panel::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: radial-gradient(
+    circle at 85% 60%,
+    rgba(54, 140, 255, 0.18),
+    transparent 32%
+  );
+
+  pointer-events: none;
+}
+
+.login-info-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(2, 20, 42, 0.1),
+    rgba(2, 20, 42, 0.3)
+  );
+}
+
+/* =========================================================
+   INFORMATION CONTENT
+========================================================= */
+
+.login-info-content {
+  position: relative;
+
+  z-index: 2;
+
+  min-height: calc(100vh - 36px);
+
+  padding: 42px 55px;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.login-brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.login-brand-logo {
+  width: 43px;
+  height: 43px;
+
+  border: 2px solid #63a6ff;
+
+  border-radius: 11px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #75b3ff;
+
+  font-size: 18px;
+}
+
+.login-brand-name {
+  font-size: 21px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+}
+
+.login-brand-subtitle {
+  margin-top: 2px;
+
+  color: #a8bdd8;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.login-intro {
+  margin-top: 105px;
+
+  max-width: 480px;
+}
+
+.login-small-label {
+  color: #65a7ff;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.2px;
+
+  margin-bottom: 15px;
+}
+
+.login-intro h1 {
+  font-size: clamp(32px, 3vw, 46px);
+
+  line-height: 1.16;
+
+  letter-spacing: -1.3px;
+
+  font-weight: 700;
+}
+
+.login-intro h1 span {
+  color: #8bc0ff;
+}
+
+.login-title-line {
+  width: 48px;
+
+  height: 3px;
+
+  margin: 22px 0;
+
+  background: var(--login-primary);
+
+  border-radius: 4px;
+}
+
+.login-intro p {
+  max-width: 450px;
+
+  color: #c8d8ea;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.login-features {
+  margin-top: 42px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.login-feature {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+}
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: rgba(23, 105, 224, 0.18);
+
+  border: 1px solid rgba(84, 157, 255, 0.35);
+
+  color: #69aaff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 16px;
+}
+
+.login-feature h3 {
+  font-size: 13px;
+
+  font-weight: 600;
+
+  margin-bottom: 3px;
+}
+
+.login-feature p {
+  color: #9fb5cf;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SECURITY
+========================================================= */
+
+.login-security {
+  margin-top: auto;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  color: #9fb5cf;
+
+  font-size: 11px;
+}
+
+.login-security i {
+  color: #72adff;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   RIGHT LOGIN PANEL
+========================================================= */
+
+.login-form-panel {
+  width: 52%;
+
+  min-height: calc(100vh - 36px);
+
+  background: #ffffff;
+
+  border-radius: 0 14px 14px 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+/* =========================================================
+   FORM CONTAINER
+========================================================= */
+
+.login-form-container {
+  width: 100%;
+
+  max-width: 540px;
+
+  padding: 35px 55px;
+}
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+
+.login-card {
+  width: 100%;
+
+  padding: 38px 42px;
+
+  border: 1px solid #edf1f6;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  box-shadow: 0 8px 30px rgba(15, 35, 70, 0.08);
+}
+
+/* =========================================================
+   MOBILE BRAND
+========================================================= */
+
+.mobile-brand {
+  display: none;
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.login-heading {
+  text-align: center;
+
+  margin-bottom: 31px;
+}
+
+.login-heading h2 {
+  font-size: 28px;
+
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  color: #102347;
+
+  letter-spacing: -0.5px;
+}
+
+.login-heading p {
+  margin-top: 8px;
+
+  color: var(--login-text-secondary);
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--login-text);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.input-wrapper {
+  height: 47px;
+
+  position: relative;
+}
+
+.input-wrapper > svg {
+  position: absolute;
+
+  left: 15px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #7b8ba3;
+
+  font-size: 15px;
+
+  pointer-events: none;
+}
+
+.input-wrapper input {
+  width: 100%;
+
+  height: 100%;
+
+  padding: 0 44px 0 43px;
+
+  border: 1px solid var(--login-border);
+
+  border-radius: 8px;
+
+  outline: none;
+
+  color: var(--login-text);
+
+  background: white;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input-wrapper input::placeholder {
+  color: #9aa7b8;
+}
+
+.input-wrapper input:focus {
+  border-color: var(--login-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.08);
+}
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.password-toggle {
+  position: absolute;
+
+  right: 12px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 30px;
+
+  height: 30px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #7b8ba3;
+
+  cursor: pointer;
+
+  border-radius: 5px;
+}
+
+.password-toggle:hover {
+  background: #f4f7fb;
+
+  color: var(--login-primary);
+}
+
+/* =========================================================
+   OPTIONS
+========================================================= */
+
+.login-options {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 3px;
+
+  margin-bottom: 22px;
+}
+
+.remember-me {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: #53647c;
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+.remember-me input {
+  position: absolute;
+
+  opacity: 0;
+}
+
+.custom-checkbox {
+  width: 16px;
+
+  height: 16px;
+
+  border: 1px solid #c8d2df;
+
+  border-radius: 4px;
+
+  background: white;
+
+  position: relative;
+}
+
+.remember-me input:checked + .custom-checkbox {
+  background: var(--login-primary);
+
+  border-color: var(--login-primary);
+}
+
+.remember-me input:checked + .custom-checkbox::after {
+  content: "";
+
+  position: absolute;
+
+  width: 4px;
+
+  height: 8px;
+
+  left: 5px;
+
+  top: 2px;
+
+  border: solid white;
+
+  border-width: 0 2px 2px 0;
+
+  transform: rotate(45deg);
+}
+
+.forgot-password {
+  color: var(--login-primary);
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.login-error {
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  margin-bottom: 14px;
+
+  border-radius: 7px;
+
+  background: var(--login-danger-bg);
+
+  color: var(--login-danger);
+
+  font-size: 11px;
+}
+
+.login-error.show {
+  display: flex;
+}
+
+/* =========================================================
+   SIGN IN BUTTON
+========================================================= */
+
+.login-button {
+  width: 100%;
+
+  height: 46px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: var(--login-primary);
+
+  color: white;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  box-shadow: 0 4px 12px rgba(23, 105, 224, 0.22);
+
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.login-button:hover:not(:disabled) {
+  background: var(--login-primary-hover);
+
+  transform: translateY(-1px);
+}
+
+.login-button:disabled {
+  opacity: 0.75;
+
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.login-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin: 21px 0;
+}
+
+.login-divider span {
+  flex: 1;
+
+  height: 1px;
+
+  background: #e7ecf2;
+}
+
+.login-divider small {
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   SSO
+========================================================= */
+
+.sso-button {
+  width: 100%;
+
+  height: 44px;
+
+  border: 1px solid var(--login-border);
+
+  border-radius: 8px;
+
+  background: white;
+
+  color: var(--login-primary);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  transition:
+    background 0.15s ease,
+    border 0.15s ease;
+}
+
+.sso-button:hover {
+  background: #f7faff;
+
+  border-color: #b9d2f5;
+}
+
+.sso-button i {
+  font-size: 14px;
+}
+
+/* =========================================================
+   SUPPORT
+========================================================= */
+
+.login-support {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 24px;
+
+  font-size: 11px;
+
+  color: var(--login-text-secondary);
+}
+
+.login-support a {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--login-primary);
+
+  text-decoration: none;
+
+  font-weight: 600;
+}
+
+.login-support a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   COPYRIGHT
+========================================================= */
+
+.login-copyright {
+  text-align: center;
+
+  margin-top: 17px;
+
+  color: #94a3b8;
+
+  font-size: 9px;
+
+  line-height: 1.6;
+}
+
+.mobile-break {
+  display: none;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .login-page {
+    padding: 12px;
+  }
+
+  .login-info-panel {
+    width: 43%;
+  }
+
+  .login-form-panel {
+    width: 57%;
+  }
+
+  .login-info-content {
+    padding: 35px 35px;
+  }
+
+  .login-intro {
+    margin-top: 80px;
+  }
+
+  .login-intro h1 {
+    font-size: 32px;
+  }
+
+  .login-form-container {
+    padding: 25px 30px;
+  }
+
+  .login-card {
+    padding: 32px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .login-page {
+    min-height: 100vh;
+
+    padding: 0;
+
+    display: block;
+
+    background: #f5f8fc;
+  }
+
+  /*
+        Hide the promotional panel on mobile.
+    */
+
+  .login-info-panel {
+    display: none;
+  }
+
+  .login-form-panel {
+    width: 100%;
+
+    min-height: 100vh;
+
+    border-radius: 0;
+
+    background: linear-gradient(180deg, #f4f8fd 0%, #ffffff 40%);
+
+    align-items: flex-start;
+  }
+
+  .login-form-container {
+    max-width: 500px;
+
+    padding: 30px 20px;
+
+    margin: 0 auto;
+  }
+
+  /*
+        Mobile brand
+    */
+
+  .mobile-brand {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 36px;
+  }
+
+  .mobile-brand-logo {
+    width: 38px;
+
+    height: 38px;
+
+    border: 2px solid var(--login-primary);
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: var(--login-primary);
+
+    font-size: 16px;
+  }
+
+  .mobile-brand-name {
+    color: var(--login-navy);
+
+    font-size: 19px;
+
+    font-weight: 700;
+  }
+
+  .mobile-brand-subtitle {
+    color: var(--login-text-secondary);
+
+    font-size: 9px;
+
+    margin-top: 1px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+
+    border-radius: 11px;
+
+    box-shadow: 0 5px 25px rgba(15, 35, 70, 0.07);
+  }
+
+  .login-heading {
+    margin-bottom: 27px;
+  }
+
+  .login-heading h2 {
+    font-size: 24px;
+  }
+
+  .login-heading p {
+    font-size: 12px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .input-wrapper {
+    height: 46px;
+  }
+
+  .login-options {
+    margin-bottom: 20px;
+  }
+
+  .login-support {
+    margin-top: 21px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .login-form-container {
+    padding: 24px 13px;
+  }
+
+  .login-card {
+    padding: 25px 18px;
+  }
+
+  .mobile-brand {
+    margin-bottom: 28px;
+  }
+
+  .login-heading h2 {
+    font-size: 22px;
+  }
+
+  .login-heading p {
+    font-size: 11px;
+  }
+
+  .login-options {
+    flex-wrap: wrap;
+
+    gap: 10px;
+  }
+
+  .forgot-password {
+    margin-left: auto;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(23, 105, 224, 0.25);
+
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   PROFILE DROPDOWN
+========================================================= */
+
+.tv-profile-wrapper {
+  position: relative;
+}
+
+/* Profile button */
+
+.tv-admin-profile {
+  margin-left: 5px;
+  padding: 6px 8px 6px 13px;
+
+  border: none;
+  border-left: 1px solid var(--tv-border);
+
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  border-radius: 8px;
+
+  transition: background 0.15s ease;
+}
+
+.tv-admin-profile:hover {
+  background: #f7f9fc;
+}
+
+/* Arrow */
+
+.tv-profile-arrow {
+  margin-left: 3px;
+
+  color: var(--tv-text-secondary);
+
+  font-size: 15px;
+
+  transition: transform 0.2s ease;
+}
+
+/* Dropdown */
+
+.tv-profile-menu {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  right: 0;
+
+  width: 250px;
+
+  background: white;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: 10px;
+
+  box-shadow: 0 10px 30px rgba(15, 35, 70, 0.12);
+
+  padding: 7px;
+
+  z-index: 1100;
+
+  animation: tvProfileMenuIn 0.15s ease;
+}
+
+@keyframes tvProfileMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown user information */
+
+.tv-profile-menu-header {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 9px;
+}
+
+.tv-menu-user-name {
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: var(--tv-text);
+}
+
+.tv-menu-user-email {
+  margin-top: 2px;
+
+  font-size: 10px;
+
+  color: var(--tv-text-secondary);
+
+  max-width: 165px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+/* Divider */
+
+.tv-profile-menu-divider {
+  height: 1px;
+
+  background: var(--tv-border-light);
+
+  margin: 5px 2px;
+}
+
+/* Menu item */
+
+.tv-profile-menu-item {
+  width: 100%;
+
+  height: 38px;
+
+  padding: 0 9px;
+
+  border: none;
+
+  background: transparent;
+
+  border-radius: 7px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tv-profile-menu-item:hover {
+  background: #f5f8fc;
+}
+
+/* Menu icon */
+
+.tv-profile-menu-icon {
+  width: 20px;
+
+  display: flex;
+
+  justify-content: center;
+
+  font-size: 14px;
+}
+
+/* Logout */
+
+.tv-profile-logout {
+  color: var(--tv-danger);
+}
+
+.tv-profile-logout:hover {
+  background: var(--tv-danger-bg);
+
+  color: var(--tv-danger);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.tv-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2000;
+
+  background: rgba(3, 24, 52, 0.48);
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  backdrop-filter: blur(2px);
+
+  display: flex;
+}
+
+.tv-modal-overlay.show {
+  display: flex;
+}
+
+/* Modal */
+
+.tv-modal {
+  width: 100%;
+
+  max-width: 650px;
+
+  max-height: calc(100vh - 40px);
+
+  background: white;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--tv-border);
+
+  box-shadow: 0 20px 50px rgba(3, 24, 52, 0.18);
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  animation: tvModalIn 0.18s ease;
+}
+
+@keyframes tvModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.tv-modal-header {
+  padding: 18px 20px;
+
+  border-bottom: 1px solid var(--tv-border);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-shrink: 0;
+}
+
+.tv-modal-title-wrapper {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.tv-modal-icon {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 8px;
+
+  background: var(--tv-primary-light);
+
+  color: var(--tv-primary);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 16px;
+}
+
+.tv-modal-header h2 {
+  font-size: 17px;
+
+  line-height: 1.3;
+
+  font-weight: 650;
+
+  color: var(--tv-text);
+}
+
+.tv-modal-header p {
+  margin-top: 2px;
+
+  color: var(--tv-text-secondary);
+
+  font-size: 11px;
+}
+
+/* Close */
+
+.tv-modal-close {
+  width: 32px;
+  height: 32px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #64748b;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+}
+
+.tv-modal-close:hover {
+  background: #f1f5f9;
+
+  color: var(--tv-text);
+}
+
+/* =========================================================
+   MODAL BODY
+========================================================= */
+
+.tv-modal-body {
+  padding: 20px;
+
+  overflow-y: auto;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.tv-modal-error {
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  margin-bottom: 16px;
+  margin-top: 16px;
+
+  border-radius: 7px;
+
+  background: var(--tv-danger-bg);
+
+  border: 1px solid #fecaca;
+
+  color: var(--tv-danger);
+
+  font-size: 11px;
+}
+
+.tv-modal-error.show {
+  display: flex;
+}
+.tv-modal-error .svg-inline--fa {
+  margin-right: 5px;
+}
+
+/* =========================================================
+   FORM SECTION
+========================================================= */
+
+.tv-form-section {
+  margin-bottom: 22px;
+}
+
+.tv-form-section:last-child {
+  margin-bottom: 0;
+}
+
+.tv-form-section-title {
+  margin-bottom: 13px;
+
+  color: var(--tv-text);
+
+  font-size: 12px;
+
+  font-weight: 650;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.tv-form-section-title::after {
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--tv-border-light);
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.tv-form-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+.tv-form-full {
+  grid-column: 1 / -1;
+}
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.tv-form-group {
+  min-width: 0;
+}
+
+.tv-form-group label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #334155;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.tv-form-group label span {
+  color: var(--tv-danger);
+}
+
+/* Inputs */
+
+.tv-form-group input,
+.tv-form-group select {
+  width: 100%;
+
+  height: 39px;
+
+  padding: 0 11px;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: 7px;
+
+  background: white;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  outline: none;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tv-form-group input::placeholder {
+  color: #9aa7b8;
+}
+
+.tv-form-group input:focus,
+.tv-form-group select:focus {
+  border-color: var(--tv-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.07);
+}
+
+/* Input icon */
+
+.tv-input-with-icon {
+  position: relative;
+}
+
+.tv-input-with-icon svg {
+  position: absolute;
+
+  left: 12px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #7b8ba3;
+
+  font-size: 13px;
+
+  pointer-events: none;
+}
+
+.tv-input-with-icon input {
+  padding-left: 36px;
+}
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+.tv-password-input {
+  position: relative;
+}
+
+.tv-password-input input {
+  padding-right: 40px;
+}
+
+.tv-password-input button {
+  position: absolute;
+
+  right: 5px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 30px;
+  height: 30px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #7b8ba3;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.tv-password-input button:hover {
+  background: #f1f5f9;
+
+  color: var(--tv-primary);
+}
+
+.tv-field-hint {
+  margin-top: 4px;
+
+  color: var(--tv-text-muted);
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   STATUS TOGGLE
+========================================================= */
+
+.tv-status-toggle {
+  min-height: 39px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 4px 0;
+}
+
+.tv-toggle-title {
+  color: var(--tv-text);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.tv-toggle-description {
+  margin-top: 1px;
+
+  color: var(--tv-text-secondary);
+
+  font-size: 9px;
+}
+
+/* Switch */
+
+.tv-switch {
+  position: relative;
+
+  width: 38px;
+  height: 21px;
+
+  flex-shrink: 0;
+}
+
+.tv-switch input {
+  opacity: 0;
+
+  width: 0;
+  height: 0;
+}
+
+.tv-switch-slider {
+  position: absolute;
+
+  inset: 0;
+
+  cursor: pointer;
+
+  background: #cbd5e1;
+
+  border-radius: 20px;
+
+  transition: 0.2s;
+}
+
+.tv-switch-slider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 15px;
+  height: 15px;
+
+  left: 3px;
+  top: 3px;
+
+  background: white;
+
+  border-radius: 50%;
+
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+
+  transition: 0.2s;
+}
+
+.tv-switch input:checked + .tv-switch-slider {
+  background: var(--tv-primary);
+}
+
+.tv-switch input:checked + .tv-switch-slider::before {
+  transform: translateX(17px);
+}
+
+/* =========================================================
+   MODAL FOOTER
+========================================================= */
+
+.tv-modal-footer {
+  padding: 14px 20px;
+
+  border-top: 1px solid var(--tv-border);
+
+  background: #fafbfd;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   MOBILE MODAL
+========================================================= */
+
+@media (max-width: 700px) {
+  .tv-modal-overlay {
+    padding: 10px;
+
+    align-items: flex-end;
+  }
+
+  .tv-modal {
+    max-height: calc(100vh - 20px);
+
+    border-radius: 12px 12px 8px 8px;
+  }
+
+  .tv-modal-header {
+    padding: 15px 16px;
+  }
+
+  .tv-modal-body {
+    padding: 16px;
+  }
+
+  .tv-form-grid {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .tv-form-full {
+    grid-column: auto;
+  }
+
+  .tv-modal-footer {
+    padding: 12px 16px;
+  }
+
+  .tv-modal-footer .tv-btn {
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   CONFIRMATION DIALOG
+========================================================= */
+
+.tv-confirm-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 3000;
+
+  background: rgba(3, 24, 52, 0.48);
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  backdrop-filter: blur(2px);
+
+  display: flex;
+}
+
+.tv-confirm-overlay.show {
+  display: flex;
+}
+
+/* Dialog */
+
+.tv-confirm-dialog {
+  width: 100%;
+
+  max-width: 400px;
+
+  padding: 26px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: 12px;
+
+  box-shadow: 0 20px 50px rgba(3, 24, 52, 0.18);
+
+  text-align: center;
+
+  animation: tvConfirmIn 0.18s ease;
+}
+
+@keyframes tvConfirmIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.tv-confirm-icon {
+  width: 50px;
+
+  height: 50px;
+
+  margin: 0 auto 15px;
+
+  border-radius: 50%;
+
+  background: var(--tv-danger-bg);
+
+  color: var(--tv-danger);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 19px;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.tv-confirm-content h2 {
+  font-size: 17px;
+
+  font-weight: 650;
+
+  color: var(--tv-text);
+
+  margin-bottom: 8px;
+}
+
+.tv-confirm-content p {
+  color: var(--tv-text-secondary);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  max-width: 330px;
+
+  margin: 0 auto;
+}
+
+.tv-confirm-content strong {
+  color: var(--tv-text);
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.tv-confirm-actions {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 22px;
+}
+
+.tv-confirm-actions .tv-btn {
+  min-width: 105px;
+}
+
+/* Destructive button */
+
+.tv-confirm-danger-btn {
+  background: var(--tv-danger);
+
+  color: white;
+
+  border: 1px solid var(--tv-danger);
+
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.16);
+}
+
+.tv-confirm-danger-btn:hover {
+  background: #b91c1c;
+
+  border-color: #b91c1c;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+  .tv-confirm-overlay {
+    padding: 15px;
+  }
+
+  .tv-confirm-dialog {
+    max-width: 100%;
+
+    padding: 23px 18px;
+  }
+
+  .tv-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .tv-confirm-actions .tv-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   PATIENT MANAGEMENT
+========================================================= */
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.patient-summary-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.patient-summary-card {
+  min-height: 82px;
+
+  padding: 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.patient-summary-icon {
+  width: 42px;
+
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 16px;
+}
+
+.patient-summary-icon.blue {
+  background: #eef5ff;
+
+  color: #1769e0;
+}
+
+.patient-summary-icon.green {
+  background: #ecfdf5;
+
+  color: #16a34a;
+}
+
+.patient-summary-icon.purple {
+  background: #f5f3ff;
+
+  color: #7c3aed;
+}
+
+.patient-summary-icon.orange {
+  background: #fff7ed;
+
+  color: #ea580c;
+}
+
+.patient-summary-label {
+  color: var(--tv-text-secondary);
+
+  font-size: 10px;
+
+  margin-bottom: 3px;
+}
+
+.patient-summary-value {
+  color: var(--tv-text);
+
+  font-size: 19px;
+
+  font-weight: 650;
+}
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+.patient-filter-card {
+  justify-content: flex-start;
+}
+
+.patient-search-wrapper {
+  flex: 1;
+
+  display: flex;
+
+  gap: 8px;
+}
+
+.patient-search {
+  width: 100%;
+}
+
+.patient-filter-button {
+  height: 38px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--tv-border);
+
+  background: white;
+
+  color: #475569;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.patient-filter-button:hover {
+  border-color: var(--tv-primary);
+
+  color: var(--tv-primary);
+}
+
+/* =========================================================
+   PATIENT TABLE
+========================================================= */
+
+.patient-table {
+  min-width: 1100px;
+}
+
+.patient-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.patient-avatar {
+  width: 36px;
+
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 10px;
+
+  font-weight: 650;
+}
+
+.patient-avatar.blue {
+  background: #eef5ff;
+
+  color: #1769e0;
+}
+
+.patient-avatar.purple {
+  background: #f5f3ff;
+
+  color: #7c3aed;
+}
+
+.patient-avatar.green {
+  background: #ecfdf5;
+
+  color: #16a34a;
+}
+
+.patient-avatar.orange {
+  background: #fff7ed;
+
+  color: #ea580c;
+}
+
+.patient-avatar.pink {
+  background: #fdf2f8;
+
+  color: #db2777;
+}
+
+.patient-name {
+  color: var(--tv-text);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.patient-age {
+  margin-top: 2px;
+
+  color: var(--tv-text-secondary);
+
+  font-size: 10px;
+}
+
+.patient-id {
+  color: var(--tv-primary);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.study-count {
+  width: 27px;
+
+  height: 27px;
+
+  border-radius: 6px;
+
+  background: #eef5ff;
+
+  color: var(--tv-primary);
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 11px;
+
+  font-weight: 650;
+}
+
+.last-study {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.last-study span {
+  color: var(--tv-text);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.last-study small {
+  color: var(--tv-text-secondary);
+
+  font-size: 9px;
+}
+
+.patient-view-btn {
+  color: #475569;
+}
+
+.patient-view-btn:hover {
+  color: var(--tv-primary);
+
+  background: var(--tv-primary-light);
+
+  border-color: #bfdbfe;
+}
+
+.patient-pagination-dots {
+  color: var(--tv-text-secondary);
+
+  font-size: 11px;
+
+  padding: 0 2px;
+}
+
+/* =========================================================
+   PATIENT MODAL
+========================================================= */
+
+.patient-modal {
+  max-width: 680px;
+}
+
+.patient-textarea {
+  width: 100%;
+
+  min-height: 75px;
+
+  resize: vertical;
+
+  padding: 10px 11px;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: 7px;
+
+  background: white;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  outline: none;
+}
+
+.patient-textarea::placeholder {
+  color: #9aa7b8;
+}
+
+.patient-textarea:focus {
+  border-color: var(--tv-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.07);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .patient-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .patient-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 8px;
+  }
+
+  .patient-summary-card {
+    min-height: 70px;
+
+    padding: 11px;
+  }
+
+  .patient-summary-icon {
+    width: 34px;
+
+    height: 34px;
+
+    font-size: 13px;
+  }
+
+  .patient-summary-label {
+    font-size: 9px;
+  }
+
+  .patient-summary-value {
+    font-size: 16px;
+  }
+
+  .patient-filter-card {
+    align-items: stretch;
+  }
+
+  .patient-search-wrapper {
+    flex-direction: column;
+  }
+
+  .patient-filter-button {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+  .patient-table {
+    min-width: 0;
+  }
+
+  .patient-main-cell {
+    padding-bottom: 10px !important;
+  }
+
+  .patient-info {
+    justify-content: flex-start;
+  }
+
+  .patient-pagination-dots {
+    display: none;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+  .patient-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .patient-summary-card {
+    gap: 8px;
+  }
+
+  .patient-summary-icon {
+    width: 30px;
+
+    height: 30px;
+  }
+
+  .patient-summary-value {
+    font-size: 15px;
+  }
+}
+
+/* Pateint Model css */
+/* =========================================================
+   ADD PATIENT MODAL
+========================================================= */
+
+.tv-patient-modal {
+  max-width: 650px;
+}
+
+/* =========================================================
+   INPUT WITH ICON
+========================================================= */
+
+.tv-patient-input-icon {
+  position: relative;
+}
+
+.tv-patient-input-icon i {
+  position: absolute;
+
+  left: 12px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #7b8ba3;
+
+  font-size: 12px;
+
+  pointer-events: none;
+}
+
+.tv-patient-input-icon input {
+  padding-left: 34px;
+}
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.tv-patient-textarea {
+  width: 100%;
+
+  min-height: 72px;
+
+  resize: vertical;
+
+  padding: 9px 11px;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  outline: none;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tv-patient-textarea::placeholder {
+  color: #9aa7b8;
+}
+
+.tv-patient-textarea:focus {
+  border-color: var(--tv-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.07);
+}
+
+/* =========================================================
+   CHARACTER COUNT
+========================================================= */
+
+.tv-character-count {
+  margin-top: 4px;
+
+  text-align: right;
+
+  color: #94a3b8;
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   DATE INPUT
+========================================================= */
+
+.tv-patient-modal input[type="date"] {
+  color: var(--tv-text);
+}
+
+.tv-patient-modal input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+
+  opacity: 0.6;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .tv-patient-modal {
+    max-width: 100%;
+  }
+
+  .tv-patient-modal .tv-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-patient-modal .tv-form-full {
+    grid-column: auto;
+  }
+
+  .tv-patient-modal .tv-modal-body {
+    padding: 16px;
+  }
+
+  .tv-patient-modal .tv-modal-header {
+    padding: 15px 16px;
+  }
+
+  .tv-patient-modal .tv-modal-footer {
+    padding: 12px 16px;
+  }
+}
+
+/* =========================================================
+   MOBILE NUMBER
+========================================================= */
+
+.tv-mobile-input {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+
+/* Country Code */
+
+.tv-mobile-input .tv-country-code {
+  width: 105px;
+  min-width: 105px;
+  max-width: 105px;
+
+  height: 39px;
+
+  flex: 0 0 105px;
+
+  padding: 0 8px;
+
+  border: 1px solid var(--tv-border);
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+  font-size: 12px;
+
+  outline: none;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+}
+
+.tv-mobile-input .tv-country-code:focus {
+  border-color: var(--tv-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.07);
+}
+
+/* Mobile Number */
+
+.tv-mobile-number {
+  position: relative;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  width: auto;
+}
+
+.tv-mobile-number svg {
+  position: absolute;
+
+  left: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #7b8ba3;
+
+  font-size: 12px;
+
+  pointer-events: none;
+}
+
+.tv-mobile-number input {
+  width: 100%;
+  min-width: 0;
+
+  height: 39px;
+
+  padding: 0 11px 0 34px;
+
+  border: 1px solid var(--tv-border);
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: var(--tv-text);
+
+  font-family: inherit;
+  font-size: 12px;
+
+  outline: none;
+
+  box-sizing: border-box;
+}
+
+.tv-mobile-number input::placeholder {
+  color: #9aa7b8;
+}
+
+.tv-mobile-number input:focus {
+  border-color: var(--tv-primary);
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.07);
+}
+
+.PhoneInputCountry {
+  padding: 0 11px;
+  border: 1px solid var(--tv-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--tv-text);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.PhoneInputCountrySelectArrow {
+  margin-left: 10px !important;
+}
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .tv-mobile-input {
+    gap: 6px;
+  }
+
+  .tv-mobile-input .tv-country-code {
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+
+    flex-basis: 92px;
+  }
+}
+
+/* =========================================================
+   TIGERVIEW
+   PATIENT DETAILS CONTENT
+========================================================= */
+
+/* =========================================================
+   PATIENT OVERVIEW
+========================================================= */
+
+.tv-patient-details-overview {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 390px;
+
+  min-height: 255px;
+
+  background: #ffffff;
+
+  border: 1px solid #e6ebf2;
+
+  border-radius: 9px;
+
+  box-shadow: 0 2px 8px rgba(24, 52, 89, 0.04);
+}
+
+/* =========================================================
+   PATIENT MAIN INFORMATION
+========================================================= */
+
+.tv-patient-details-main {
+  display: flex;
+
+  gap: 20px;
+
+  padding: 27px 25px;
+}
+
+.tv-patient-details-avatar {
+  width: 64px;
+  height: 64px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #edf4ff;
+
+  color: #6aa3f5;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 28px;
+}
+
+.tv-patient-details-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* =========================================================
+   PATIENT NAME
+========================================================= */
+
+.tv-patient-details-name-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+.tv-patient-details-name-row h1 {
+  margin: 0;
+
+  color: #14233e;
+
+  font-size: 20px;
+
+  line-height: 1.3;
+
+  font-weight: 650;
+
+  letter-spacing: -0.2px;
+}
+
+.tv-patient-active-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 9px;
+
+  border-radius: 5px;
+
+  background: #eaf9f2;
+
+  color: #07864f;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.tv-patient-active-status span {
+  width: 6px;
+  height: 6px;
+
+  margin-right: 5px;
+
+  border-radius: 50%;
+
+  background: #079455;
+}
+
+/* =========================================================
+   PATIENT DETAILS COLUMNS
+========================================================= */
+
+.tv-patient-details-columns {
+  max-width: 720px;
+
+  margin-top: 22px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 30px;
+}
+
+.tv-patient-details-column {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.tv-patient-detail-row {
+  display: grid;
+
+  grid-template-columns: 125px minmax(0, 1fr);
+
+  gap: 10px;
+
+  align-items: start;
+}
+
+.tv-patient-detail-row > span {
+  color: #506783;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+.tv-patient-detail-row strong {
+  color: #172842;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  word-break: break-word;
+}
+
+.tv-patient-detail-row small {
+  color: #71839b;
+
+  font-size: 11px;
+
+  font-weight: 400;
+}
+
+.tv-patient-id-value {
+  color: #0868ed !important;
+
+  font-weight: 600 !important;
+}
+
+.tv-patient-gender {
+  color: #0868ed !important;
+}
+
+.tv-patient-gender i {
+  margin-right: 4px;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   ACTION PANEL
+========================================================= */
+
+.tv-patient-details-actions {
+  padding: 27px 25px;
+
+  border-left: 1px solid #e5ebf2;
+}
+
+.tv-patient-actions-title {
+  margin-bottom: 14px;
+
+  color: #4b6380;
+
+  font-size: 12px;
+
+  font-weight: 500;
+}
+
+.tv-patient-action-buttons {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+}
+
+.tv-patient-action-buttons .tv-btn {
+  height: 39px;
+
+  font-size: 12px;
+}
+
+.tv-patient-created-details {
+  margin-top: 24px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid #edf1f6;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.tv-patient-created-details > div {
+  display: grid;
+
+  grid-template-columns: 85px minmax(0, 1fr);
+
+  gap: 10px;
+}
+
+.tv-patient-created-details span {
+  color: #5a718d;
+
+  font-size: 11px;
+}
+
+.tv-patient-created-details strong {
+  color: #1a2b46;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
+   PATIENT WORKSPACE
+========================================================= */
+
+.tv-patient-details-workspace {
+  margin-top: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #e6ebf2;
+
+  border-radius: 9px;
+
+  box-shadow: 0 2px 8px rgba(24, 52, 89, 0.04);
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.tv-patient-details-tabs {
+  min-height: 53px;
+
+  padding: 0 17px;
+
+  border-bottom: 1px solid #e5ebf2;
+
+  display: flex;
+
+  align-items: stretch;
+
+  gap: 4px;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+}
+
+.tv-patient-details-tab {
+  position: relative;
+
+  min-width: 140px;
+
+  padding: 0 9px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #304a6a;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+}
+
+.tv-patient-details-tab i {
+  color: #54708f;
+
+  font-size: 14px;
+}
+
+.tv-patient-details-tab:hover {
+  color: #0868ed;
+}
+
+.tv-patient-details-tab:hover i {
+  color: #0868ed;
+}
+
+.tv-patient-details-tab.active {
+  color: #0868ed;
+}
+
+.tv-patient-details-tab.active i {
+  color: #0868ed;
+}
+
+.tv-patient-details-tab.active::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -1px;
+
+  left: 0;
+
+  right: 0;
+
+  height: 2px;
+
+  background: #0868ed;
+}
+
+/* =========================================================
+   WORKSPACE BODY
+========================================================= */
+
+.tv-patient-details-workspace-body {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+/* =========================================================
+   UPLOAD HISTORY
+========================================================= */
+
+.tv-patient-upload-history {
+  min-width: 0;
+
+  padding: 25px 20px 20px;
+}
+
+.tv-patient-upload-header {
+  margin-bottom: 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.tv-patient-upload-header h2 {
+  margin: 0;
+
+  color: #14233e;
+
+  font-size: 16px;
+
+  font-weight: 650;
+
+  line-height: 1.3;
+}
+
+.tv-patient-upload-header p {
+  margin: 5px 0 0;
+
+  color: #58708e;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+.tv-patient-sort {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+.tv-patient-sort span {
+  color: #253c5b;
+
+  font-size: 11px;
+
+  font-weight: 500;
+}
+
+.tv-patient-sort select {
+  width: 135px;
+
+  height: 36px;
+
+  padding: 0 9px;
+
+  border: 1px solid #d8e1ec;
+
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #243a59;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  outline: none;
+
+  cursor: pointer;
+}
+
+.tv-patient-sort select:focus {
+  border-color: #9fc3f7;
+
+  box-shadow: 0 0 0 3px rgba(8, 104, 237, 0.06);
+}
+
+/* =========================================================
+   UPLOAD ITEM
+========================================================= */
+
+.tv-patient-upload-item {
+  min-height: 64px;
+
+  margin-bottom: 9px;
+
+  padding: 8px 11px;
+
+  border: 1px solid #dfe7f0;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  display: grid;
+
+  grid-template-columns:
+    40px
+    minmax(150px, 1fr)
+    105px
+    112px
+    145px;
+
+  align-items: center;
+
+  gap: 9px;
+
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tv-patient-upload-item:hover {
+  border-color: #cbd9e8;
+
+  background: #fcfdff;
+
+  box-shadow: 0 2px 6px rgba(24, 52, 89, 0.03);
+}
+
+/* =========================================================
+   UPLOAD ICON
+========================================================= */
+
+.tv-patient-upload-icon {
+  width: 35px;
+  height: 35px;
+
+  border-radius: 6px;
+
+  background: #edf4ff;
+
+  color: #0868ed;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   UPLOAD INFO
+========================================================= */
+
+.tv-patient-upload-info {
+  min-width: 0;
+}
+
+.tv-patient-upload-date {
+  color: #14233e;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.tv-patient-upload-user {
+  margin-top: 4px;
+
+  color: #607691;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
+   IMAGE COUNT
+========================================================= */
+
+.tv-patient-image-count {
+  width: max-content;
+
+  padding: 6px 8px;
+
+  border: 1px solid #dce5ef;
+
+  border-radius: 5px;
+
+  color: #2e4766;
+
+  background: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.tv-patient-image-count svg {
+  margin-right: 5px;
+
+  color: #58718f;
+}
+
+/* =========================================================
+   PACS STATUS
+========================================================= */
+
+.tv-patient-pacs-status {
+  width: max-content;
+
+  padding: 6px 8px;
+
+  border-radius: 5px;
+
+  background: #eaf9f2;
+
+  color: #07864f;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.tv-patient-pacs-status svg {
+  margin-right: 5px;
+}
+
+/* =========================================================
+   VIEW IMAGES BUTTON
+========================================================= */
+
+.tv-patient-view-images {
+  height: 35px;
+
+  padding: 0 10px;
+
+  border: 1px solid #d7e1ec;
+
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #0868ed;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.tv-patient-view-images:hover {
+  background: #f5f9ff;
+
+  border-color: #bcd0e8;
+}
+
+.tv-patient-view-images .fa-chevron-down {
+  margin-left: 3px;
+
+  color: #55708f;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   UPLOAD FOOTER
+========================================================= */
+
+.tv-patient-upload-footer {
+  margin-top: 23px;
+
+  color: #5b7290;
+
+  font-size: 10px;
+}
+
+/* =========================================================
+   PATIENT SUMMARY
+========================================================= */
+
+.tv-patient-details-summary {
+  padding: 18px;
+
+  border-left: 1px solid #e5ebf2;
+}
+
+.tv-patient-summary-card {
+  padding: 15px;
+
+  border: 1px solid #dce5ef;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+}
+
+.tv-patient-summary-card + .tv-patient-summary-card {
+  margin-top: 15px;
+}
+
+.tv-patient-summary-card h3 {
+  margin: 0 0 14px;
+
+  color: #14233e;
+
+  font-size: 14px;
+
+  font-weight: 650;
+
+  line-height: 1.3;
+}
+
+/* =========================================================
+   SUMMARY TOTAL
+========================================================= */
+
+.tv-patient-summary-total {
+  min-height: 85px;
+
+  padding: 12px;
+
+  margin-bottom: 14px;
+
+  border: 1px solid #c8dcff;
+
+  border-radius: 6px;
+
+  background: #f0f6ff;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.tv-patient-summary-icon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border-radius: 6px;
+
+  background: #dfedff;
+
+  color: #0868ed;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 18px;
+}
+
+.tv-patient-summary-total strong {
+  display: block;
+
+  color: #14233e;
+
+  font-size: 21px;
+
+  line-height: 1;
+
+  font-weight: 650;
+}
+
+.tv-patient-summary-total span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #304966;
+
+  font-size: 11px;
+
+  line-height: 1.3;
+}
+
+.tv-patient-summary-total small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #607894;
+
+  font-size: 9px;
+
+  line-height: 1.3;
+}
+
+/* =========================================================
+   SUMMARY LIST
+========================================================= */
+
+.tv-patient-summary-list {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.tv-patient-summary-list > div {
+  min-height: 35px;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.tv-patient-summary-list span {
+  color: #4b6380;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+.tv-patient-summary-list span svg {
+  width: 16px;
+
+  margin-right: 5px;
+
+  color: #5c7695;
+
+  text-align: center;
+}
+
+.tv-patient-summary-list strong {
+  color: #182b46;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  text-align: right;
+
+  line-height: 1.4;
+}
+
+.tv-patient-summary-list .tv-patient-synced {
+  color: #07864f;
+}
+
+.tv-patient-synced svg {
+  margin-right: 3px;
+}
+
+/* =========================================================
+   QUICK ACTIONS
+========================================================= */
+
+.tv-patient-quick-actions {
+  padding-bottom: 7px;
+}
+
+.tv-patient-quick-actions button {
+  width: 100%;
+
+  min-height: 38px;
+
+  padding: 0;
+
+  border: 0;
+
+  border-top: 1px solid #edf1f6;
+
+  background: transparent;
+
+  color: #314966;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  transition: color 0.15s ease;
+}
+
+.tv-patient-quick-actions button:hover {
+  color: #0868ed;
+}
+
+.tv-patient-quick-actions button span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.tv-patient-quick-actions button span i {
+  width: 16px;
+
+  color: #55708e;
+
+  text-align: center;
+}
+
+.tv-patient-quick-actions button > i {
+  color: #68809b;
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.tv-patient-details-footer {
+  padding: 18px 0 2px;
+
+  color: #58708e;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* =========================================================
+   LARGE TABLET / SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+  .tv-patient-details-overview {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .tv-patient-details-main {
+    padding: 24px 20px;
+
+    gap: 16px;
+  }
+
+  .tv-patient-details-actions {
+    padding: 24px 20px;
+  }
+
+  .tv-patient-details-columns {
+    gap: 20px;
+  }
+
+  .tv-patient-detail-row {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .tv-patient-details-workspace-body {
+    grid-template-columns: minmax(0, 1fr) 285px;
+  }
+
+  .tv-patient-upload-item {
+    grid-template-columns:
+      38px
+      minmax(120px, 1fr)
+      90px
+      100px
+      120px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1140px) {
+  .tv-patient-details-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-patient-details-actions {
+    padding: 18px 25px 20px;
+
+    border-left: 0;
+
+    border-top: 1px solid #e5ebf2;
+  }
+
+  .tv-patient-details-workspace-body {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-patient-details-summary {
+    border-left: 0;
+
+    border-top: 1px solid #e5ebf2;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+  }
+
+  .tv-patient-summary-card + .tv-patient-summary-card {
+    margin-top: 0;
+  }
+
+  .tv-patient-upload-item {
+    grid-template-columns:
+      38px
+      minmax(130px, 1fr)
+      90px
+      100px
+      125px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .tv-patient-details-main {
+    padding: 18px;
+
+    gap: 13px;
+  }
+
+  .tv-patient-details-avatar {
+    width: 52px;
+    height: 52px;
+
+    font-size: 23px;
+  }
+
+  .tv-patient-details-name-row h1 {
+    font-size: 18px;
+  }
+
+  .tv-patient-active-status {
+    padding: 4px 7px;
+
+    font-size: 10px;
+  }
+
+  .tv-patient-details-columns {
+    margin-top: 17px;
+
+    grid-template-columns: 1fr;
+
+    gap: 11px;
+  }
+
+  .tv-patient-details-column {
+    gap: 11px;
+  }
+
+  .tv-patient-detail-row {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .tv-patient-detail-row > span,
+  .tv-patient-detail-row strong {
+    font-size: 11px;
+  }
+
+  .tv-patient-detail-row small {
+    font-size: 10px;
+  }
+
+  .tv-patient-details-actions {
+    padding: 16px 18px 18px;
+  }
+
+  .tv-patient-action-buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tv-patient-action-buttons .tv-btn {
+    font-size: 11px;
+  }
+
+  .tv-patient-created-details {
+    margin-top: 17px;
+
+    padding-top: 14px;
+  }
+
+  .tv-patient-created-details span,
+  .tv-patient-created-details strong {
+    font-size: 10px;
+  }
+
+  /* Tabs */
+
+  .tv-patient-details-tabs {
+    padding: 0 5px;
+  }
+
+  .tv-patient-details-tab {
+    min-width: 125px;
+
+    font-size: 11px;
+  }
+
+  .tv-patient-details-tab i {
+    font-size: 13px;
+  }
+
+  /* Upload history */
+
+  .tv-patient-upload-history {
+    padding: 19px 13px;
+  }
+
+  .tv-patient-upload-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 11px;
+  }
+
+  .tv-patient-upload-header h2 {
+    font-size: 15px;
+  }
+
+  .tv-patient-upload-header p {
+    font-size: 10px;
+  }
+
+  .tv-patient-sort {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .tv-patient-sort span {
+    font-size: 10px;
+  }
+
+  .tv-patient-sort select {
+    width: 135px;
+
+    height: 35px;
+
+    font-size: 10px;
+  }
+
+  /* Upload item becomes mobile card */
+
+  .tv-patient-upload-item {
+    padding: 11px;
+
+    display: grid;
+
+    grid-template-columns: 38px minmax(0, 1fr);
+
+    gap: 9px;
+  }
+
+  .tv-patient-upload-icon {
+    width: 36px;
+    height: 36px;
+
+    font-size: 13px;
+  }
+
+  .tv-patient-upload-info {
+    align-self: center;
+  }
+
+  .tv-patient-upload-date {
+    font-size: 11px;
+  }
+
+  .tv-patient-upload-user {
+    margin-top: 4px;
+
+    font-size: 9px;
+  }
+
+  .tv-patient-image-count {
+    grid-column: 2;
+
+    width: max-content;
+
+    font-size: 9px;
+  }
+
+  .tv-patient-pacs-status {
+    grid-column: 2;
+
+    width: max-content;
+
+    font-size: 9px;
+  }
+
+  .tv-patient-view-images {
+    grid-column: 2;
+
+    width: 100%;
+
+    height: 35px;
+
+    font-size: 10px;
+  }
+
+  .tv-patient-upload-footer {
+    margin-top: 18px;
+
+    font-size: 9px;
+  }
+
+  /* Summary */
+
+  .tv-patient-details-summary {
+    padding: 13px;
+
+    grid-template-columns: 1fr;
+  }
+
+  .tv-patient-summary-card {
+    padding: 14px;
+  }
+
+  .tv-patient-summary-card h3 {
+    font-size: 13px;
+  }
+
+  .tv-patient-summary-total {
+    min-height: 82px;
+  }
+
+  .tv-patient-summary-total strong {
+    font-size: 20px;
+  }
+
+  .tv-patient-summary-total span {
+    font-size: 10px;
+  }
+
+  .tv-patient-summary-total small {
+    font-size: 9px;
+  }
+
+  .tv-patient-summary-list span {
+    font-size: 10px;
+  }
+
+  .tv-patient-summary-list strong {
+    font-size: 10px;
+  }
+
+  .tv-patient-quick-actions button {
+    min-height: 37px;
+
+    font-size: 10px;
+  }
+
+  .tv-patient-details-footer {
+    font-size: 9px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .tv-patient-details-main {
+    padding: 15px;
+  }
+
+  .tv-patient-details-name-row h1 {
+    font-size: 17px;
+  }
+
+  .tv-patient-details-actions {
+    padding: 15px;
+  }
+
+  .tv-patient-action-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-patient-detail-row {
+    grid-template-columns: 95px minmax(0, 1fr);
+  }
+
+  .tv-patient-details-tab {
+    min-width: 115px;
+  }
+
+  .tv-patient-upload-history {
+    padding: 17px 11px;
+  }
+
+  .tv-patient-upload-date {
+    font-size: 10px;
+  }
+
+  .tv-patient-upload-user {
+    font-size: 9px;
+  }
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.tv-patient-upload-pagination {
+  margin-top: 22px;
+
+  padding-top: 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+/* =========================================================
+   PAGINATION INFO
+========================================================= */
+
+.tv-patient-pagination-info {
+  color: #607691;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+.tv-patient-pagination-info strong {
+  color: #304966;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   PAGINATION CONTROLS
+========================================================= */
+
+.tv-patient-pagination-controls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+}
+
+/* =========================================================
+   PAGINATION BUTTON
+========================================================= */
+
+.tv-patient-pagination-button {
+  width: 31px;
+  height: 31px;
+
+  padding: 0;
+
+  border: 1px solid #d9e2ec;
+
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  color: #405a78;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.tv-patient-pagination-button:hover:not(:disabled):not(.active) {
+  background: #f4f8fd;
+
+  border-color: #bfcfe1;
+
+  color: #0868ed;
+}
+
+/* =========================================================
+   ACTIVE PAGE
+========================================================= */
+
+.tv-patient-pagination-button.active {
+  border-color: #0868ed;
+
+  background: #0868ed;
+
+  color: #ffffff;
+}
+
+/* =========================================================
+   DISABLED
+========================================================= */
+
+.tv-patient-pagination-button:disabled {
+  background: #f8fafc;
+
+  border-color: #e5eaf0;
+
+  color: #b7c2d0;
+
+  cursor: not-allowed;
+}
+
+.tv-patient-pagination-button i {
+  font-size: 8px;
+}
+
+/* =========================================================
+   DOTS
+========================================================= */
+
+.tv-patient-pagination-dots {
+  width: 25px;
+
+  height: 31px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #71839a;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .tv-patient-upload-pagination {
+    margin-top: 18px;
+
+    padding-top: 13px;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 11px;
+  }
+
+  .tv-patient-pagination-info {
+    font-size: 10px;
+  }
+
+  .tv-patient-pagination-controls {
+    gap: 3px;
+  }
+
+  .tv-patient-pagination-button {
+    width: 30px;
+    height: 30px;
+
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .tv-patient-pagination-button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tv-patient-pagination-dots {
+    width: 20px;
+  }
+}
+
+/* =========================================================
+   TIGERVIEW
+   DICOM UPLOAD CONTENT
+========================================================= */
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.dicom-upload-content {
+  width: 100%;
+}
+
+/* =========================================================
+   PATIENT SUMMARY
+========================================================= */
+
+.dicom-patient-summary {
+  min-height: 92px;
+
+  padding: 17px 20px;
+
+  margin-bottom: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5ebf2;
+
+  border-radius: 9px;
+
+  box-shadow: 0 2px 8px rgba(24, 52, 89, 0.04);
+
+  display: grid;
+
+  grid-template-columns:
+    55px
+    minmax(170px, 1fr)
+    minmax(170px, 1fr)
+    minmax(170px, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+/* =========================================================
+   PATIENT AVATAR
+========================================================= */
+
+.dicom-patient-avatar {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  background: #edf4ff;
+
+  color: #6aa3f5;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 23px;
+}
+
+/* =========================================================
+   PATIENT BASIC
+========================================================= */
+
+.dicom-patient-basic {
+  display: grid;
+
+  grid-template-columns: auto auto;
+
+  column-gap: 18px;
+
+  align-items: center;
+}
+
+.dicom-patient-basic h1 {
+  grid-column: 1 / -1;
+
+  margin: 0 0 6px;
+
+  color: #14233e;
+
+  font-size: 18px;
+
+  line-height: 1.2;
+
+  font-weight: 650;
+}
+
+.dicom-patient-basic span {
+  color: #506783;
+
+  font-size: 11px;
+}
+
+.dicom-patient-basic strong {
+  color: #0868ed;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   PATIENT FIELD
+========================================================= */
+
+.dicom-patient-field {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.dicom-patient-field span {
+  color: #506783;
+
+  font-size: 11px;
+}
+
+.dicom-patient-field strong {
+  color: #1b2d48;
+
+  font-size: 11px;
+
+  font-weight: 500;
+}
+
+.dicom-primary-value {
+  color: #0868ed !important;
+
+  font-weight: 600 !important;
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.dicom-patient-back {
+  display: flex;
+
+  justify-content: flex-end;
+}
+
+.dicom-outline-button {
+  height: 42px;
+
+  padding: 0 14px;
+
+  border: 1px solid #d7e1ec;
+
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #1e3452;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  white-space: nowrap;
+}
+
+.dicom-outline-button:hover {
+  background: #f6f9fd;
+
+  border-color: #bfcfe0;
+}
+
+.dicom-outline-button i {
+  color: #4b6380;
+}
+
+/* =========================================================
+   MAIN TWO COLUMN LAYOUT
+========================================================= */
+
+.dicom-upload-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.8fr)
+    minmax(330px, 1fr);
+
+  gap: 12px;
+
+  align-items: start;
+}
+
+.dicom-upload-left,
+.dicom-upload-right {
+  min-width: 0;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.dicom-upload-card {
+  background: #ffffff;
+
+  border: 1px solid #e5ebf2;
+
+  border-radius: 9px;
+
+  box-shadow: 0 2px 8px rgba(24, 52, 89, 0.04);
+}
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.dicom-section-header {
+  min-height: 54px;
+
+  padding: 0 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.dicom-step-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.dicom-step-number {
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #0868ed;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.dicom-step-title h2 {
+  margin: 0;
+
+  color: #14233e;
+
+  font-size: 14px;
+
+  line-height: 1.3;
+
+  font-weight: 650;
+}
+
+.dicom-section-hint {
+  color: #536b88;
+
+  font-size: 10px;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   DROP ZONE
+========================================================= */
+
+.dicom-drop-zone {
+  position: relative;
+
+  min-height: 235px;
+
+  margin: 0 20px;
+
+  padding: 30px;
+
+  border: 1.5px dashed #1971ef;
+
+  border-radius: 7px;
+
+  background: linear-gradient(180deg, #fbfdff 0%, #f8fbff 100%);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.dicom-drop-zone-dragging {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  transform: scale(1.01);
+}
+.dicom-no-files {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10px;
+  margin: 16px 20px;
+  padding: 16px;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  background-color: #fafafa;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.dicom-drop-zone:hover {
+  background: #f4f9ff;
+
+  border-color: #0868ed;
+}
+
+.dicom-drop-zone.drag-over {
+  background: #edf5ff;
+
+  border-color: #0868ed;
+}
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+.dicom-file-input {
+  display: none;
+}
+
+/* =========================================================
+   CLOUD ICON
+========================================================= */
+
+.dicom-upload-cloud {
+  color: #0868ed;
+
+  font-size: 46px;
+
+  line-height: 1;
+
+  margin-bottom: 13px;
+}
+
+/* =========================================================
+   DROP TEXT
+========================================================= */
+
+.dicom-drop-title {
+  color: #172842;
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+.dicom-drop-or {
+  margin: 7px 0;
+
+  color: #607691;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   CHOOSE BUTTON
+========================================================= */
+
+.dicom-choose-button {
+  height: 40px;
+
+  padding: 0 19px;
+
+  border: 1px solid #0868ed;
+
+  border-radius: 6px;
+
+  background: #0868ed;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  box-shadow: 0 3px 8px rgba(8, 104, 237, 0.15);
+}
+
+.dicom-choose-button:hover {
+  background: #075dcc;
+}
+
+/* =========================================================
+   UPLOAD NOTE
+========================================================= */
+
+.dicom-upload-note {
+  min-height: 48px;
+
+  padding: 13px 20px;
+
+  color: #536b88;
+
+  font-size: 10px;
+
+  text-align: center;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+}
+
+.dicom-upload-note i {
+  color: #617996;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   SELECTED FILES CARD
+========================================================= */
+
+.dicom-files-card {
+  margin-top: 12px;
+
+  padding-bottom: 16px;
+}
+
+/* =========================================================
+   SELECTED FILES SUMMARY
+========================================================= */
+
+.dicom-selected-summary {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+.dicom-selected-summary > span {
+  color: #536b88;
+
+  font-size: 10px;
+}
+
+.dicom-clear-button {
+  border: 0;
+
+  background: transparent;
+
+  color: #e11d2e;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.dicom-clear-button:hover {
+  color: #b91c2c;
+}
+
+/* =========================================================
+   FILE TABLE
+========================================================= */
+
+.dicom-files-table-wrapper {
+  margin: 0 20px;
+
+  border: 1px solid #dfe7f0;
+
+  border-radius: 6px;
+
+  overflow: hidden;
+}
+
+.dicom-files-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  table-layout: fixed;
+}
+
+.dicom-files-table th {
+  height: 35px;
+
+  padding: 0 10px;
+
+  background: #fbfcfe;
+
+  border-bottom: 1px solid #dfe7f0;
+
+  color: #405a78;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  text-align: left;
+}
+
+.dicom-files-table th:first-child {
+  width: 52%;
+}
+
+.dicom-files-table th:nth-child(2) {
+  width: 23%;
+}
+
+.dicom-files-table th:nth-child(3) {
+  width: 20%;
+}
+
+.dicom-files-table th:last-child {
+  width: 5%;
+}
+
+.dicom-files-table th i {
+  margin-left: 5px;
+
+  color: #8191a6;
+
+  font-size: 8px;
+}
+
+.dicom-files-table td {
+  height: 37px;
+
+  padding: 0 10px;
+
+  border-bottom: 1px solid #edf1f6;
+
+  color: #263c59;
+
+  font-size: 10px;
+}
+
+.dicom-files-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.dicom-files-table tr:hover td {
+  background: #fcfdff;
+}
+
+/* =========================================================
+   FILE NAME
+========================================================= */
+
+.dicom-file-name {
+  min-width: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.dicom-file-icon {
+  width: 14px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 13px;
+}
+
+.dicom-file-icon.valid {
+  color: #079455;
+}
+
+.dicom-file-icon.invalid {
+  color: #e11d2e;
+}
+
+/* =========================================================
+   FILE STATUS
+========================================================= */
+
+.dicom-file-status {
+  width: max-content;
+
+  padding: 4px 7px;
+
+  border-radius: 5px;
+
+  font-size: 9px;
+
+  font-weight: 500;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.dicom-file-status.valid {
+  background: #eaf9f2;
+
+  color: #07864f;
+}
+
+.dicom-file-status.invalid {
+  background: #fff0f1;
+
+  color: #e11d2e;
+}
+
+/* =========================================================
+   REMOVE FILE
+========================================================= */
+
+.dicom-remove-file {
+  width: 24px;
+  height: 24px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #71849b;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.dicom-remove-file:hover {
+  color: #e11d2e;
+}
+
+/* =========================================================
+   FILES FOOTER
+========================================================= */
+
+.dicom-files-footer {
+  padding: 12px 20px 0;
+
+  color: #607691;
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   RIGHT COLUMN
+========================================================= */
+
+.dicom-progress-card {
+  padding-bottom: 14px;
+}
+
+.dicom-validation-card {
+  margin-top: 12px;
+
+  padding-bottom: 0;
+}
+
+/* =========================================================
+   PROGRESS HEADER
+========================================================= */
+
+.dicom-progress-header {
+  padding: 2px 20px 10px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.dicom-progress-header span {
+  color: #1d304c;
+
+  font-size: 11px;
+
+  font-weight: 500;
+}
+
+.dicom-progress-header strong {
+  color: #0868ed;
+
+  font-size: 16px;
+
+  font-weight: 650;
+}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.dicom-progress-bar {
+  height: 7px;
+
+  margin: 0 20px;
+
+  border-radius: 10px;
+
+  background: #dfe7f0;
+
+  overflow: hidden;
+}
+
+.dicom-progress-value {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #0868ed;
+
+  transition: width 0.3s ease;
+}
+
+/* =========================================================
+   PROGRESS META
+========================================================= */
+
+.dicom-progress-meta {
+  padding: 7px 20px 10px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  color: #617692;
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   PROGRESS FILES
+========================================================= */
+
+.dicom-progress-files {
+  padding: 0 20px;
+}
+
+.dicom-progress-file {
+  min-height: 32px;
+
+  display: grid;
+
+  grid-template-columns:
+    18px
+    minmax(0, 1fr)
+    65px
+    75px;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.dicom-progress-status {
+  font-size: 12px;
+}
+
+.dicom-progress-status.completed {
+  color: #079455;
+}
+
+.dicom-progress-status.uploading {
+  color: #0868ed;
+}
+
+.dicom-progress-status.uploading i {
+  animation: dicom-spin 1s linear infinite;
+}
+
+.dicom-progress-status.rejected {
+  color: #e11d2e;
+}
+
+.dicom-progress-status.queued {
+  color: #0868ed;
+}
+
+.dicom-progress-file-name {
+  min-width: 0;
+
+  color: #233a58;
+
+  font-size: 10px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.dicom-progress-size {
+  color: #405a78;
+
+  font-size: 9px;
+
+  text-align: right;
+}
+
+.dicom-progress-state {
+  color: #263b59;
+
+  font-size: 9px;
+
+  text-align: right;
+}
+
+.completed-text {
+  color: #07864f;
+}
+
+.uploading-text {
+  color: #0868ed;
+}
+.rejected-text {
+  color: #e11d2e;
+}
+
+/* =========================================================
+   UPLOAD WARNING
+========================================================= */
+
+.dicom-upload-warning {
+  margin: 13px 20px 0;
+
+  padding: 9px 10px;
+
+  border: 1px solid #cbdfff;
+
+  border-radius: 5px;
+
+  background: #f0f6ff;
+
+  color: #17478e;
+
+  font-size: 9px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.dicom-upload-warning i {
+  color: #0868ed;
+
+  font-size: 13px;
+}
+
+/* =========================================================
+   VALIDATION STATS
+========================================================= */
+
+.dicom-validation-stats {
+  padding: 0 20px;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+.dicom-validation-stat {
+  min-height: 72px;
+
+  border: 1px solid;
+
+  border-radius: 6px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 4px;
+}
+
+.dicom-validation-stat strong {
+  font-size: 20px;
+
+  line-height: 1;
+
+  font-weight: 650;
+}
+
+.dicom-validation-stat span {
+  font-size: 9px;
+}
+
+/* Valid */
+
+.dicom-validation-stat.valid {
+  border-color: #a9e3c9;
+
+  background: #effbf5;
+
+  color: #07864f;
+}
+
+/* Invalid */
+
+.dicom-validation-stat.invalid {
+  border-color: #ffb9bf;
+
+  background: #fff4f5;
+
+  color: #d91c2e;
+}
+
+/* Duplicate */
+
+.dicom-validation-stat.duplicate {
+  border-color: #b8d3ff;
+
+  background: #f2f6ff;
+
+  color: #174ca4;
+}
+
+/* =========================================================
+   VALIDATION ERROR
+========================================================= */
+
+.dicom-validation-error {
+  margin: 13px 20px 0;
+
+  padding: 11px;
+
+  border: 1px solid #ffc8cd;
+
+  border-radius: 6px;
+
+  background: #fff2f3;
+}
+
+.dicom-validation-error-title {
+  color: #d91c2e;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.dicom-validation-error-title i {
+  font-size: 13px;
+}
+
+.dicom-validation-error-item {
+  margin-top: 11px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  color: #344b68;
+
+  font-size: 9px;
+}
+
+.dicom-validation-error-item strong {
+  color: #d91c2e;
+
+  font-size: 9px;
+
+  font-weight: 500;
+}
+
+/* =========================================================
+   UPLOAD ACTIONS
+========================================================= */
+
+.dicom-upload-actions {
+  margin-top: 17px;
+
+  padding: 13px 20px;
+
+  border-top: 1px solid #edf1f6;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1.55fr;
+
+  gap: 10px;
+}
+.dicom-upload-actions-v2 {
+  margin-top: 17px;
+  padding: 13px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 10px;
+  max-width: 500px;
+  margin-left: auto;
+}
+.dicom-cancel-button,
+.dicom-upload-valid-button {
+  height: 39px;
+
+  border-radius: 6px;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+}
+
+.dicom-cancel-button {
+  border: 1px solid #d6e0eb;
+
+  background: #ffffff;
+
+  color: #243b59;
+}
+
+.dicom-cancel-button:hover {
+  background: #f7f9fc;
+}
+
+.dicom-upload-valid-button {
+  border: 1px solid #0868ed;
+
+  background: #0868ed;
+
+  color: #ffffff;
+}
+
+.dicom-upload-valid-button:hover {
+  background: #075dcc;
+}
+
+/* =========================================================
+   SUPPORTED FORMAT NOTE
+========================================================= */
+
+.dicom-supported-note {
+  min-height: 46px;
+
+  margin-top: 13px;
+
+  padding: 10px 17px;
+
+  border: 1px solid #d9e7fa;
+
+  border-radius: 7px;
+
+  background: #f5f9ff;
+
+  color: #526b88;
+
+  font-size: 9px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.dicom-supported-note i {
+  flex-shrink: 0;
+
+  color: #0868ed;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes dicom-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+  .dicom-upload-layout {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(300px, 1fr);
+  }
+
+  .dicom-patient-summary {
+    grid-template-columns:
+      55px
+      minmax(150px, 1fr)
+      minmax(130px, 1fr)
+      minmax(130px, 1fr)
+      auto;
+
+    gap: 12px;
+  }
+
+  .dicom-files-table th:first-child {
+    width: 48%;
+  }
+
+  .dicom-files-table th:nth-child(2) {
+    width: 23%;
+  }
+}
+
+/* =========================================================
+   TABLET / SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 850px) {
+  .dicom-upload-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dicom-upload-right {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    align-items: start;
+  }
+
+  .dicom-validation-card {
+    margin-top: 0;
+  }
+
+  .dicom-patient-summary {
+    grid-template-columns:
+      50px
+      1fr 1fr
+      auto;
+  }
+
+  .dicom-patient-field:nth-of-type(2) {
+    display: none;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .dicom-patient-summary {
+    padding: 15px;
+
+    grid-template-columns: 48px 1fr;
+
+    gap: 12px;
+  }
+
+  .dicom-patient-avatar {
+    width: 46px;
+    height: 46px;
+
+    font-size: 20px;
+  }
+
+  .dicom-patient-basic {
+    display: block;
+  }
+
+  .dicom-patient-basic h1 {
+    margin-bottom: 5px;
+
+    font-size: 17px;
+  }
+
+  .dicom-patient-basic span {
+    font-size: 10px;
+  }
+
+  .dicom-patient-basic strong {
+    margin-left: 8px;
+
+    font-size: 10px;
+  }
+
+  .dicom-patient-field {
+    display: none;
+  }
+
+  .dicom-patient-back {
+    grid-column: 1 / -1;
+
+    justify-content: flex-start;
+
+    padding-top: 4px;
+  }
+
+  .dicom-outline-button {
+    width: 100%;
+
+    justify-content: center;
+
+    height: 38px;
+
+    font-size: 10px;
+  }
+
+  /* Main card */
+
+  .dicom-section-header {
+    min-height: 50px;
+
+    padding: 0 14px;
+  }
+
+  .dicom-step-title {
+    gap: 8px;
+  }
+
+  .dicom-step-number {
+    width: 23px;
+    height: 23px;
+
+    font-size: 11px;
+  }
+
+  .dicom-step-title h2 {
+    font-size: 13px;
+  }
+
+  .dicom-section-hint {
+    display: none;
+  }
+
+  /* Drop zone */
+
+  .dicom-drop-zone {
+    min-height: 210px;
+
+    margin: 0 14px;
+
+    padding: 25px 15px;
+  }
+
+  .dicom-upload-cloud {
+    font-size: 40px;
+  }
+
+  .dicom-drop-title {
+    font-size: 14px;
+  }
+
+  .dicom-drop-or {
+    font-size: 11px;
+  }
+
+  .dicom-choose-button {
+    height: 38px;
+
+    font-size: 11px;
+  }
+
+  .dicom-upload-note {
+    padding: 11px 14px;
+
+    font-size: 9px;
+  }
+
+  /* Selected files */
+
+  .dicom-files-card {
+    padding-bottom: 14px;
+  }
+
+  .dicom-selected-summary {
+    gap: 10px;
+  }
+
+  .dicom-selected-summary > span {
+    font-size: 9px;
+  }
+
+  .dicom-clear-button {
+    font-size: 9px;
+  }
+
+  .dicom-files-table-wrapper {
+    margin: 0 14px;
+
+    overflow-x: auto;
+  }
+
+  .dicom-files-table {
+    min-width: 560px;
+  }
+
+  .dicom-files-footer {
+    padding-left: 14px;
+
+    padding-right: 14px;
+  }
+
+  /* Right section */
+
+  .dicom-upload-right {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .dicom-validation-card {
+    margin-top: 0;
+  }
+
+  .dicom-progress-header {
+    padding-left: 14px;
+
+    padding-right: 14px;
+  }
+
+  .dicom-progress-bar {
+    margin-left: 14px;
+
+    margin-right: 14px;
+  }
+
+  .dicom-progress-meta {
+    padding-left: 14px;
+
+    padding-right: 14px;
+  }
+
+  .dicom-progress-files {
+    padding: 0 14px;
+  }
+
+  .dicom-progress-file {
+    grid-template-columns:
+      18px
+      minmax(0, 1fr)
+      60px
+      65px;
+  }
+
+  .dicom-upload-warning {
+    margin-left: 14px;
+
+    margin-right: 14px;
+  }
+
+  .dicom-validation-stats {
+    padding: 0 14px;
+
+    gap: 7px;
+  }
+
+  .dicom-validation-stat {
+    min-height: 68px;
+  }
+
+  .dicom-validation-error {
+    margin-left: 14px;
+
+    margin-right: 14px;
+  }
+
+  .dicom-upload-actions {
+    padding: 12px 14px;
+  }
+
+  .dicom-supported-note {
+    align-items: flex-start;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+  .dicom-drop-zone {
+    min-height: 190px;
+  }
+
+  .dicom-upload-cloud {
+    font-size: 35px;
+
+    margin-bottom: 10px;
+  }
+
+  .dicom-drop-title {
+    font-size: 13px;
+  }
+
+  .dicom-validation-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dicom-validation-stat {
+    min-height: 55px;
+  }
+
+  .dicom-validation-stat strong {
+    font-size: 18px;
+  }
+
+  .dicom-upload-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dicom-progress-file {
+    grid-template-columns:
+      18px
+      minmax(0, 1fr)
+      60px;
+  }
+
+  .dicom-progress-state {
+    display: none;
+  }
+
+  .dicom-validation-error-item {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+}
+
+.patient-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+  padding: 32px 24px;
+
+  text-align: center;
+
+  border: 1px dashed #d6dbe1;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.patient-empty-state svg {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #8a94a3;
+}
+
+.patient-empty-state h3 {
+  margin: 0 0 6px;
+
+  font-size: 15px;
+  font-weight: 600;
+  color: #252b33;
+}
+
+.patient-empty-state p {
+  margin: 0;
+
+  max-width: 360px;
+
+  font-size: 13px;
+  line-height: 1.5;
+  color: #737d8a;
+}
+
+.name-limit {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1; /* Change this number to limit your lines */
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   TIGERVIEW DICOM VIEWER
+   LIGHT MEDICAL THEME
+========================================================= */
+
+.tv-dicom-viewer {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    color: #17233c;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TOP CONTROL BAR
+========================================================= */
+
+.tv-dicom-topbar {
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   COMMON BUTTON
+========================================================= */
+
+.tv-dicom-btn {
+    height: 40px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d6dee9;
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    color: #1b2942;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.tv-dicom-btn:hover {
+    background: #f6f9fc;
+    border-color: #b9c7d8;
+}
+
+.tv-dicom-btn i {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.tv-dicom-navigation {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.tv-dicom-counter {
+    min-width: 86px;
+
+    text-align: center;
+
+    color: #43516a;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   TOP RIGHT
+========================================================= */
+
+.tv-dicom-top-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.tv-dicom-icon-btn {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #d6dee9;
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    color: #24334d;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.15s ease;
+}
+
+.tv-dicom-icon-btn:hover {
+    background: #f6f9fc;
+    border-color: #b9c7d8;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.tv-dicom-layout {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        232px
+        minmax(0, 1fr)
+        0px;
+
+    gap: 12px;
+}
+
+
+/* =========================================================
+   LEFT SERIES PANEL
+========================================================= */
+
+.tv-dicom-series-panel {
+    height: calc(100vh - 200px);
+
+    min-height: 580px;
+
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        0 1px 3px rgba(22, 34, 55, 0.04);
+}
+
+
+/* =========================================================
+   PANEL HEADER
+========================================================= */
+
+.tv-dicom-panel-title {
+    height: 51px;
+
+    flex-shrink: 0;
+
+    padding: 0 14px;
+
+    border-bottom: 1px solid #e4e9f0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #1a2942;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tv-dicom-panel-title i {
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   STUDY
+========================================================= */
+
+.tv-dicom-study {
+    min-height: 58px;
+
+    padding: 8px 12px;
+
+    border-bottom: 1px solid #e5eaf1;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.tv-dicom-study-icon {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+.tv-dicom-study-text {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.tv-dicom-study-text div {
+    color: #1c2a43;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tv-dicom-study-text span {
+    color: #68778b;
+
+    font-size: 9px;
+}
+
+.tv-dicom-badge {
+    min-width: 28px;
+    height: 24px;
+
+    padding: 0 6px;
+
+    border-radius: 5px;
+
+    background: #edf2f7;
+
+    color: #46566c;
+
+    font-size: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   SERIES
+========================================================= */
+
+.tv-dicom-series {
+    min-height: 53px;
+
+    padding: 8px 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    border-left: 3px solid transparent;
+
+    cursor: pointer;
+}
+
+.tv-dicom-series.active {
+    background: #edf5ff;
+
+    border-left-color: #1677e8;
+}
+
+.tv-dicom-series-icon {
+    color: #1477e5;
+
+    font-size: 14px;
+}
+
+.tv-dicom-series-text {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.tv-dicom-series-text strong {
+    color: #183052;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tv-dicom-series-text span {
+    color: #63738a;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   IMAGE LIST
+========================================================= */
+
+.tv-dicom-image-list {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 8px 5px;
+
+    overflow-y: auto;
+}
+
+.tv-dicom-image-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.tv-dicom-image-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tv-dicom-image-list::-webkit-scrollbar-thumb {
+    background: #c8d1dd;
+
+    border-radius: 10px;
+}
+
+.tv-dicom-image-list::-webkit-scrollbar-thumb:hover {
+    background: #aebaca;
+}
+
+
+/* =========================================================
+   IMAGE ROW
+========================================================= */
+
+.tv-dicom-image-row {
+    position: relative;
+
+    min-height: 107px;
+
+    margin-bottom: 8px;
+
+    padding: 7px;
+
+    border: 1px solid transparent;
+
+    border-radius: 6px;
+
+    display: grid;
+
+    grid-template-columns:
+        19px
+        105px
+        minmax(0, 1fr);
+
+    gap: 6px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.tv-dicom-image-row:hover {
+    background: #f5f8fb;
+}
+
+.tv-dicom-image-row.active {
+    border-color: #147cff;
+
+    background: #f2f7ff;
+}
+
+
+/* =========================================================
+   IMAGE NUMBER
+========================================================= */
+
+.tv-dicom-image-number {
+    color: #394b63;
+
+    font-size: 10px;
+
+    line-height: 16px;
+}
+
+
+/* =========================================================
+   THUMBNAIL
+========================================================= */
+
+.tv-dicom-thumb {
+    width: 105px;
+    height: 88px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 4px;
+
+    background: #000;
+
+    overflow: hidden;
+}
+
+.tv-dicom-thumb img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   IMAGE DETAILS
+========================================================= */
+
+.tv-dicom-image-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.tv-dicom-image-info strong {
+    color: #20314a;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tv-dicom-image-info span {
+    color: #66768a;
+
+    font-size: 9px;
+}
+
+.tv-dicom-selected-dot {
+    position: absolute;
+
+    top: 11px;
+    right: 10px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #147cff;
+}
+
+
+/* =========================================================
+   LOAD MORE
+========================================================= */
+
+.tv-dicom-load-more {
+    height: 38px;
+
+    flex-shrink: 0;
+
+    margin: 7px 10px 10px;
+
+    border: 1px solid #d4dde8;
+
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    color: #243650;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    cursor: pointer;
+}
+
+.tv-dicom-load-more:hover {
+    background: #f6f9fc;
+}
+
+
+/* =========================================================
+   CENTER
+========================================================= */
+
+.tv-dicom-center {
+    min-width: 0;
+
+    min-height: 580px;
+}
+
+
+/* =========================================================
+   DICOM VIEWPORT
+========================================================= */
+
+.tv-dicom-viewport {
+    position: relative;
+
+    width: 100%;
+
+    height: calc(100vh - 200px);
+
+    min-height: 580px;
+
+    border: 1px solid #cdd6e1;
+
+    border-radius: 6px;
+
+    background: #000;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   DICOM IMAGE
+========================================================= */
+
+.tv-dicom-main-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   ORIENTATION
+========================================================= */
+
+.tv-dicom-orientation {
+    position: absolute;
+
+    top: 19px;
+    left: 20px;
+
+    color: #ffffff;
+
+    font-size: 25px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   PATIENT INFORMATION
+========================================================= */
+
+.tv-dicom-patient-info {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 4px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   IMAGE INFORMATION
+========================================================= */
+
+.tv-dicom-image-info-overlay {
+    position: absolute;
+
+    left: 20px;
+    bottom: 58px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    line-height: 1.35;
+}
+
+
+/* =========================================================
+   SCALE
+========================================================= */
+
+.tv-dicom-scale {
+    position: absolute;
+
+    right: 27px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #ffffff;
+
+    font-size: 10px;
+}
+
+.tv-scale-line {
+    position: relative;
+
+    width: 11px;
+    height: 145px;
+
+    border-left: 2px solid #ffffff;
+    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+.tv-scale-line span {
+    position: absolute;
+
+    right: -1px;
+
+    width: 7px;
+    height: 1px;
+
+    background: #ffffff;
+}
+
+.tv-scale-line span:nth-child(1) {
+    top: 10%;
+}
+
+.tv-scale-line span:nth-child(2) {
+    top: 27%;
+}
+
+.tv-scale-line span:nth-child(3) {
+    top: 44%;
+}
+
+.tv-scale-line span:nth-child(4) {
+    top: 61%;
+}
+
+.tv-scale-line span:nth-child(5) {
+    top: 78%;
+}
+
+
+/* =========================================================
+   FLOATING VIEWER TOOLBAR
+========================================================= */
+
+.tv-dicom-floating-tools {
+    position: absolute;
+
+    left: 50%;
+    bottom: 8px;
+
+    transform: translateX(-50%);
+
+    padding: 7px;
+
+    border: 1px solid #394552;
+
+    border-radius: 8px;
+
+    background: rgba(17, 26, 36, 0.96);
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.tv-dicom-floating-tools button {
+    width: 39px;
+    height: 39px;
+
+    flex: 0 0 39px;
+
+    border: 1px solid #3a4856;
+
+    border-radius: 5px;
+
+    background: #111b25;
+
+    color: #e9eef4;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.tv-dicom-floating-tools button:hover {
+    background: #1d2a37;
+}
+
+.tv-dicom-floating-tools button.active {
+    border-color: #0868ed;
+
+    background: #0868ed;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   RIGHT TOOLS PANEL
+========================================================= */
+
+.tv-dicom-tools-panel {
+    height: calc(100vh - 145px);
+
+    min-height: 580px;
+
+    border: 1px solid #dce3eb;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        0 1px 3px rgba(22, 34, 55, 0.04);
+}
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.tv-dicom-tools-tabs {
+    height: 53px;
+
+    flex-shrink: 0;
+
+    border-bottom: 1px solid #e0e6ed;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+}
+
+.tv-dicom-tools-tabs button {
+    position: relative;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #263750;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.tv-dicom-tools-tabs button.active {
+    color: #1478e8;
+}
+
+.tv-dicom-tools-tabs button.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: -1px;
+
+    height: 2px;
+
+    background: #1478e8;
+}
+
+
+/* =========================================================
+   TOOLS BODY
+========================================================= */
+
+.tv-dicom-tools-body {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 0 14px;
+
+    overflow-y: auto;
+}
+
+.tv-dicom-tools-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.tv-dicom-tools-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tv-dicom-tools-body::-webkit-scrollbar-thumb {
+    background: #c8d1dc;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   TOOL SECTION
+========================================================= */
+
+.tv-tool-section {
+    padding: 17px 4px;
+
+    border-bottom: 1px solid #e1e7ee;
+}
+
+.tv-tool-section h3 {
+    margin: 0 0 13px;
+
+    color: #263650;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ZOOM
+========================================================= */
+
+.tv-zoom-buttons {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 8px;
+}
+
+.tv-zoom-buttons button {
+    height: 43px;
+
+    border: 1px solid #d2dce7;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #263750;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.15s ease;
+}
+
+.tv-zoom-buttons button:hover {
+    background: #f4f7fa;
+
+    border-color: #b8c6d5;
+}
+
+.tv-zoom-value {
+    margin-top: 9px;
+
+    color: #263750;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   PAN
+========================================================= */
+
+.tv-pan-buttons {
+    display: flex;
+
+    gap: 8px;
+}
+
+.tv-pan-buttons button {
+    width: 64px;
+    height: 40px;
+
+    border: 1px solid #d2dce7;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #263750;
+
+    cursor: pointer;
+}
+
+.tv-pan-buttons button:hover {
+    background: #f4f7fa;
+}
+
+.tv-pan-buttons button.active {
+    background: #0868ed;
+
+    border-color: #0868ed;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   WINDOW / LEVEL HEADING
+========================================================= */
+
+.tv-tool-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tv-tool-heading h3 {
+    margin-bottom: 13px;
+}
+
+.tv-reset-btn {
+    width: 32px;
+    height: 32px;
+
+    margin-top: -5px;
+
+    border: 1px solid #d2dce7;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #4a5a6e;
+
+    cursor: pointer;
+}
+
+.tv-reset-btn:hover {
+    background: #f4f7fa;
+}
+
+
+/* =========================================================
+   SLIDERS
+========================================================= */
+
+.tv-slider {
+    margin-bottom: 15px;
+}
+
+.tv-slider label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #31425b;
+
+    font-size: 12px;
+}
+
+.tv-slider input[type="range"] {
+    width: 100%;
+
+    height: 4px;
+
+    margin: 0;
+
+    accent-color: #147cff;
+
+    cursor: pointer;
+}
+
+.tv-slider-values {
+    margin-top: 6px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #78879a;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   AUTO WW/WL
+========================================================= */
+
+.tv-auto-window {
+    height: 35px;
+
+    padding: 0 13px;
+
+    border: 1px solid #cbd6e2;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #263750;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.tv-auto-window:hover {
+    background: #f4f7fa;
+}
+
+
+/* =========================================================
+   ROTATE
+========================================================= */
+
+.tv-rotate-buttons {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+.tv-rotate-buttons button {
+    height: 43px;
+
+    border: 1px solid #d2dce7;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #263750;
+
+    cursor: pointer;
+}
+
+.tv-rotate-buttons button:hover {
+    background: #f4f7fa;
+}
+
+
+/* =========================================================
+   INVERT / CINE
+========================================================= */
+
+.tv-extra-controls {
+    padding: 15px 4px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1.25fr;
+
+    gap: 8px;
+}
+
+.tv-extra-controls button {
+    height: 40px;
+
+    border: 1px solid #d2dce7;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #263750;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+}
+
+.tv-extra-controls button:hover {
+    background: #f4f7fa;
+}
+
+.tv-extra-controls button:last-child {
+    justify-content: space-between;
+
+    padding: 0 11px;
+}
+
+
+/* =========================================================
+   DISCLAIMER
+========================================================= */
+
+.tv-dicom-disclaimer {
+    min-height: 65px;
+
+    flex-shrink: 0;
+
+    padding: 12px 13px;
+
+    border-top: 1px solid #dfe6ed;
+
+    background: #f8fafc;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+}
+
+.tv-dicom-disclaimer > i {
+    margin-top: 2px;
+
+    color: #e5a900;
+
+    font-size: 14px;
+}
+
+.tv-dicom-disclaimer div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.tv-dicom-disclaimer strong {
+    color: #33445c;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.tv-dicom-disclaimer span {
+    color: #788699;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .tv-dicom-layout {
+        grid-template-columns:
+            210px
+            minmax(0, 1fr)
+            0px;
+    }
+
+    .tv-dicom-image-row {
+        grid-template-columns:
+            18px
+            88px
+            minmax(0, 1fr);
+    }
+
+    .tv-dicom-thumb {
+        width: 88px;
+        height: 78px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .tv-dicom-layout {
+        grid-template-columns:
+            200px
+            minmax(0, 1fr);
+    }
+
+    .tv-dicom-tools-panel {
+        grid-column: 1 / -1;
+
+        height: auto;
+
+        min-height: 0;
+    }
+
+    .tv-dicom-tools-body {
+        overflow: visible;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /* TOP BAR */
+
+    .tv-dicom-topbar {
+        height: auto;
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 8px;
+    }
+
+    .tv-back-btn {
+        width: 100%;
+    }
+
+    .tv-dicom-navigation {
+        grid-column: 1 / -1;
+
+        order: 3;
+
+        width: 100%;
+
+        justify-content: space-between;
+
+        gap: 8px;
+    }
+
+    .tv-dicom-navigation .tv-dicom-btn {
+        flex: 1;
+    }
+
+    .tv-dicom-top-actions {
+        width: 100%;
+    }
+
+    .tv-thumbnail-toggle {
+        flex: 1;
+    }
+
+
+    /* MAIN */
+
+    .tv-dicom-layout {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+
+    /* SERIES */
+
+    .tv-dicom-series-panel {
+        width: 100%;
+
+        height: auto;
+
+        min-height: 0;
+
+        max-height: 280px;
+    }
+
+    .tv-dicom-image-list {
+        display: flex;
+
+        gap: 7px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding: 8px;
+    }
+
+    .tv-dicom-image-row {
+        flex: 0 0 165px;
+
+        margin-bottom: 0;
+
+        min-height: 94px;
+
+        grid-template-columns:
+            18px
+            82px
+            minmax(0, 1fr);
+    }
+
+    .tv-dicom-thumb {
+        width: 82px;
+
+        height: 74px;
+    }
+
+
+    /* VIEWPORT */
+
+    .tv-dicom-center {
+        min-height: 0;
+    }
+
+    .tv-dicom-viewport {
+        height: 65vh;
+
+        min-height: 420px;
+
+        max-height: 650px;
+    }
+
+    .tv-dicom-orientation {
+        top: 12px;
+
+        left: 12px;
+
+        font-size: 20px;
+    }
+
+    .tv-dicom-patient-info {
+        top: 12px;
+
+        right: 12px;
+
+        font-size: 10px;
+    }
+
+    .tv-dicom-image-info-overlay {
+        left: 12px;
+
+        bottom: 56px;
+
+        font-size: 10px;
+    }
+
+    .tv-dicom-scale {
+        right: 15px;
+    }
+
+    .tv-scale-line {
+        height: 100px;
+    }
+
+
+    /* FLOATING TOOLBAR */
+
+    .tv-dicom-floating-tools {
+        left: 8px;
+
+        right: 8px;
+
+        transform: none;
+
+        max-width: calc(100% - 16px);
+
+        overflow-x: auto;
+
+        justify-content: flex-start;
+    }
+
+    .tv-dicom-floating-tools button {
+        width: 36px;
+
+        height: 36px;
+
+        flex-basis: 36px;
+    }
+
+
+    /* TOOLS */
+
+    .tv-dicom-tools-panel {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .tv-dicom-topbar {
+        grid-template-columns: 1fr;
+    }
+
+    .tv-dicom-navigation {
+        grid-column: auto;
+
+        order: initial;
+    }
+
+    .tv-dicom-top-actions {
+        grid-column: auto;
+    }
+
+    .tv-dicom-viewport {
+        height: 60vh;
+
+        min-height: 360px;
+    }
+
+    .tv-dicom-patient-info {
+        font-size: 9px;
+    }
+
+    .tv-dicom-image-info-overlay {
+        font-size: 9px;
+    }
+
+    .tv-dicom-image-row {
+        flex-basis: 150px;
+    }
+
+    .tv-dicom-thumb {
+        width: 75px;
+    }
+
+    .tv-dicom-floating-tools {
+        gap: 3px;
+
+        padding: 5px;
+    }
+
+    .tv-dicom-floating-tools button {
+        width: 34px;
+
+        height: 34px;
+
+        flex-basis: 34px;
+    }
+}
+
+.tv-dicom-btn:disabled {
+    background: #f8fafc;
+    border-color: #e5eaf0;
+    color: #b7c2d0;
+    cursor: not-allowed;
+}

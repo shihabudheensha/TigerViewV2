@@ -1,0 +1,6 @@
+@TigerViewAPI_HostAddress = http://localhost:5167
+
+GET {{TigerViewAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

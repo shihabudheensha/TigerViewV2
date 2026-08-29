@@ -1,0 +1,92 @@
+import DicomViewport from "../../dicom/components/DicomViewport";
+import DicomToolbar from "../../dicom/components/DicomToolbar";
+import DicomImageList from "../../dicom/components/DicomImageList";
+import DicomOverlay from "../../dicom/components/DicomOverlay";
+import DicomViewerTopBar from "../../dicom/components/DicomViewerTopBar";
+import { useNavigate, useParams } from "react-router-dom";
+import { useGetDicomFilesByUploadGroupQuery } from "../patientsApi";
+import { useState } from "react";
+
+export default function PatientImagesPage() {
+  const { patientId, uploadGroupId } = useParams();
+  const [selectedFileId, setSelectedFileId] = useState<number | null>(null);
+  const navigate = useNavigate();
+
+  const {
+    data: dicomFiles = [],
+    isLoading,
+    isError,
+    error,
+  } = useGetDicomFilesByUploadGroupQuery({
+    patientId: Number(patientId),
+    uploadGroupId: Number(uploadGroupId),
+  });
+
+  const activeFileId = selectedFileId ?? dicomFiles[0]?.id ?? null;
+
+  const currentIndex = dicomFiles.findIndex((file) => file.id === activeFileId);
+
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      setSelectedFileId(dicomFiles[currentIndex - 1].id);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentIndex >= 0 && currentIndex < dicomFiles.length - 1) {
+      setSelectedFileId(dicomFiles[currentIndex + 1].id);
+    }
+  };
+
+  const handleBack = () => {
+    navigate(`/patients/${patientId}`);
+  };
+
+  if (isLoading) {
+    return <div>Loading Files...</div>;
+  }
+
+  if (isError) {
+    return <div>Files not found.</div>;
+  }
+
+  if (!isLoading && dicomFiles.length === 0) {
+    return (
+      <div className="tv-dicom-image-list-empty">No DICOM images found.</div>
+    );
+  }
+
+  return (
+    <div className="tv-dicom-viewer">
+      {/* TOP CONTROL BAR */}
+      <DicomViewerTopBar
+        currentIndex={currentIndex}
+        totalImages={dicomFiles.length}
+        onPrevious={handlePrevious}
+        onNext={handleNext}
+        onBack={handleBack}
+      />
+
+      <div className="tv-dicom-layout">
+        {/* LEFT SERIES PANEL */}
+        <DicomImageList
+          files={dicomFiles}
+          selectedFileId={activeFileId}
+          onSelect={setSelectedFileId}
+        />
+
+        {/* CENTER VIEWPORT */}
+        <main className="tv-dicom-center">
+          <div className="tv-dicom-viewport">
+            {activeFileId !== null && <DicomViewport fileId={activeFileId} />}
+
+            <DicomOverlay />
+
+            {/* FLOATING TOOLBAR */}
+            <DicomToolbar />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
