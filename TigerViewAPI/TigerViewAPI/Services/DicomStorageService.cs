@@ -63,7 +63,7 @@ namespace TigerViewAPI.Services
         public Task<Stream> OpenReadAsync(string filePath)
         {
             if (!File.Exists(filePath))
-                throw new NotFoundException("DICOM file not found.");
+                throw new NotFoundException("file not found.");
 
             Stream stream = new FileStream(filePath,
                 FileMode.Open,
@@ -73,6 +73,26 @@ namespace TigerViewAPI.Services
                 useAsync: true);
 
             return Task.FromResult(stream);
+        }
+        public string GetThumbnailPath(string patientCode,
+            string studyInstanceUid,
+            string seriesInstanceUid,
+            string sopInstanceUid)
+        {
+            var directory = GetSeriesDirectory(patientCode,studyInstanceUid,seriesInstanceUid);
+            var sopHash = HashUid(sopInstanceUid);
+
+            return Path.Combine(directory,$"{sopHash}.jpg");
+        }
+        private string GetSeriesDirectory(string patientCode,
+            string studyInstanceUid,
+            string seriesInstanceUid)
+        {
+        
+            var studyHash = HashUid(studyInstanceUid);
+            var seriesHash = HashUid(seriesInstanceUid);
+
+            return Path.Combine(_options.RootPath,patientCode,studyHash,seriesHash);
         }
         private static string HashUid(string uid)
         {

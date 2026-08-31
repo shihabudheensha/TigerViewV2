@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import type { DicomFile } from "../dicomTypes";
+import { API_BASE_URL } from "../../../constants/api";
 
 interface DicomImageListProps {
   files: DicomFile[];
@@ -36,7 +37,11 @@ export default function DicomImageList({
 
               <div className="tv-dicom-thumb">
                 {file.thumbnailPath && (
-                  <img src={file.thumbnailPath} alt={`Image ${index + 1}`} />
+                  <img
+                    src={`${API_BASE_URL}/Dicom/images/${file.id}/thumbnail`}
+                    loading="lazy"
+                    alt={`DICOM ${file.id}`}
+                  />
                 )}
               </div>
 
@@ -47,7 +52,7 @@ export default function DicomImageList({
 
                 <span className="name-limit">{file.seriesName}</span>
 
-                <span>1024 x 1024</span>
+                <span>256 x 256</span>
               </div>
 
               {isSelected && <span className="tv-dicom-selected-dot"></span>}

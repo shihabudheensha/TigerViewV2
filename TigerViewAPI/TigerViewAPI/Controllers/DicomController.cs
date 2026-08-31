@@ -49,11 +49,21 @@ namespace TigerViewAPI.Controllers
         {
             var result = await _dicomService.GetDicomFileAsync(imageId);
 
-            return File(
-                result.Stream,
+            return File(result.Stream,
                 "application/dicom",
                 result.FileName,
                 enableRangeProcessing: true);
+        }
+
+        [HttpGet("images/{imageId}/thumbnail")]
+        //[Authorize]
+        public async Task<IActionResult> GetThumbnail(int imageId)
+        {
+            var result = await _dicomService.GetThumbnailAsync(imageId);
+
+            return File(result.Stream,
+                "image/jpeg",
+                result.FileName);
         }
 
         [HttpGet("test/{fileId:int}")]

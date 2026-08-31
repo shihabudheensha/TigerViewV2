@@ -18,17 +18,20 @@ namespace TigerViewAPI.Services
         private readonly IDicomRepository _dicomRepository;
         private readonly IDicomParserService _dicomParserService;
         private readonly IDicomStorageService _dicomStorageService;
+        private readonly IDicomThumbnailService _dicomThumbnailService;
         public DicomService(ICurrentUserService currentUserService,
             IPatientRepository patientRepository,
             IDicomRepository dicomRepository,
             IDicomParserService dicomParserService,
-            IDicomStorageService dicomStorageService)
+            IDicomStorageService dicomStorageService,
+            IDicomThumbnailService dicomThumbnailService)
         {
             _currentUserService = currentUserService;
             _patientRepository = patientRepository;
             _dicomRepository = dicomRepository;
             _dicomParserService = dicomParserService;
             _dicomStorageService = dicomStorageService;
+            _dicomThumbnailService = dicomThumbnailService;
         }
         public async Task<CreateDicomUploadResponse> CreateUploadAsync(CreateDicomUploadRequest request)
         {
@@ -155,6 +158,24 @@ namespace TigerViewAPI.Services
                 Stream = stream,
             };
         }
+        public async Task<DicomFileResponse> GetThumbnailAsync(int imageId)
+        {
+            var image = await _dicomRepository.GetImageByIdAsync(imageId);
+
+            if (image is null)
+                throw new NotFoundException("DICOM image not found.");
+
+            if (string.IsNullOrWhiteSpace(image.ThumbnailPath))
+                throw new NotFoundException("Thumbnail is not available.");
+
+            var stream = await _dicomStorageService.OpenReadAsync(image.ThumbnailPath);
+
+            return new DicomFileResponse()
+            {
+                FileName = $"{image.Id}.jpg",
+                Stream = stream,
+            };
+        }
         private static void ValidateUploadRequest(UploadDicomFilesRequest request)
         {
             if (request.Files.Count == 0)
@@ -246,17 +267,25 @@ namespace TigerViewAPI.Services
             await using var transaction = await _dicomRepository.BeginTransactionAsync();
 
             string? savedFilePath = null;
+            string? savedThumbnailPath = null;
 
             try
             {
                 var study = await GetOrCreateStudyAsync(metadata, patient.Id);
                 var series = await GetOrCreateSeriesAsync(metadata, study);
 
-                    savedFilePath = await _dicomStorageService.SaveAsync(dicomFile,
+                savedFilePath = await _dicomStorageService.SaveAsync(dicomFile,
                     patient.PatientCode,
                     metadata.StudyInstanceUid,
                     metadata.SeriesInstanceUid,
                     metadata.SopInstanceUid);
+
+                var thumbnailPath = _dicomStorageService.GetThumbnailPath(patient.PatientCode,
+                    metadata.StudyInstanceUid,
+                    metadata.SeriesInstanceUid,
+                    metadata.SopInstanceUid);
+
+                savedThumbnailPath = await _dicomThumbnailService.GenerateAsync(dicomFile,thumbnailPath);
 
                 var image = new DicomImage
                 {
@@ -264,6 +293,7 @@ namespace TigerViewAPI.Services
                     GroupId = uploadGroupId,
                     FileName = $"{metadata.SopInstanceUid}.dcm",
                     FilePath = savedFilePath,
+                    ThumbnailPath = savedThumbnailPath,
                     Series = series
                 };
 
@@ -286,6 +316,11 @@ namespace TigerViewAPI.Services
                 if (savedFilePath is not null)
                 {
                     _dicomStorageService.Delete(savedFilePath);
+                }
+
+                if (savedThumbnailPath is not null)
+                {
+                    _dicomStorageService.Delete(savedThumbnailPath);
                 }
 
                 throw;

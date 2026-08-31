@@ -1,4 +1,5 @@
 using FellowOakDicom;
+using FellowOakDicom.Imaging;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
@@ -31,7 +32,8 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateUserRequestValidator>
 builder.Services.AddFluentValidationAutoValidation();
 
 // Dicom Service
-builder.Services.AddFellowOakDicom();
+builder.Services.AddFellowOakDicom()
+    .AddImageManager<ImageSharpImageManager>();
 
 var app = builder.Build();
 

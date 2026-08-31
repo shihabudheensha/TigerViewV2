@@ -13,5 +13,10 @@ namespace TigerViewAPI.Services.Interfaces
         void Delete(string filePath);
 
         Task<Stream> OpenReadAsync(string filePath);
+
+        string GetThumbnailPath(string patientCode,
+            string studyInstanceUid,
+            string seriesInstanceUid,
+            string sopInstanceUid);
     }
 }

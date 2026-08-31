@@ -83,6 +83,7 @@ namespace TigerViewAPI.Extensions
             services.AddScoped<IDicomService, DicomService>();
             services.AddScoped<IDicomParserService, DicomParserService>();
             services.AddScoped<IDicomStorageService, DicomStorageService>();
+            services.AddScoped<IDicomThumbnailService,DicomThumbnailService>();
             return services;
         }
        

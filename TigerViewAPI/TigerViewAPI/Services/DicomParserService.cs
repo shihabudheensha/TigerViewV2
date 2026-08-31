@@ -67,12 +67,13 @@ namespace TigerViewAPI.Services
 
                 if (dataset.Contains(DicomTag.SeriesNumber))
                 {
-                    var value =
-                        dataset.GetSingleValue<string>(
-                            DicomTag.SeriesNumber);
+                    var value = dataset
+                        .GetSingleValueOrDefault<string?>(DicomTag.SeriesNumber,null);
 
                     if (int.TryParse(value, out var number))
+                    {
                         seriesNumber = number;
+                    }
                 }
 
                 DateOnly? parsedStudyDate = null;

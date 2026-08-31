@@ -20,5 +20,6 @@ namespace TigerViewAPI.Services.Interfaces
             int uploadGroupId);
 
         Task<DicomFileResponse> GetDicomFileAsync(int imageId);
+        Task<DicomFileResponse> GetThumbnailAsync(int imageId);
     }
 }

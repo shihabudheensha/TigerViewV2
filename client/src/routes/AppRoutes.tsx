@@ -8,7 +8,6 @@ import PublicRoute from "./PublicRoute";
 import PatientPage from "../features/patients/pages/PatientPage";
 import PatientDetailsPage from "../features/patients/patientDetails/pages/PatientDetailsPage";
 import DicomUploadPage from "../features/dicom/pages/DicomUploadPage";
-import DicomViewer from "../features/dicom/pages/DicomViewer";
 import PatientImagesPage from "../features/patients/pages/PatientImagesPage";
 
 export default function AppRoutes() {
@@ -34,7 +33,6 @@ export default function AppRoutes() {
             path="/patients/:patientId/upload-groups/:uploadGroupId/viewer"
             element={<PatientImagesPage />}
           />
-          <Route path="/viewer" element={<DicomViewer />} />
         </Route>
       </Route>
     </Routes>

@@ -8,9 +8,10 @@ import {
 
 import type { RootState } from "../store/store";
 import { loginSuccess, logout } from "../features/auth/authSlice";
+import { API_BASE_URL } from "../constants/api";
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "https://localhost:7182/api",
+  baseUrl: API_BASE_URL,
 
   credentials: "include",
 

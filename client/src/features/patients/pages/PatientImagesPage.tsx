@@ -4,13 +4,27 @@ import DicomImageList from "../../dicom/components/DicomImageList";
 import DicomOverlay from "../../dicom/components/DicomOverlay";
 import DicomViewerTopBar from "../../dicom/components/DicomViewerTopBar";
 import { useNavigate, useParams } from "react-router-dom";
-import { useGetDicomFilesByUploadGroupQuery } from "../patientsApi";
+import {
+  useGetDicomFilesByUploadGroupQuery,
+  useGetPatientByIdQuery,
+} from "../patientsApi";
 import { useState } from "react";
+import {
+  DICOM_TOOLS,
+  type DicomActiveTool,
+} from "../../../constants/dicomTools";
 
 export default function PatientImagesPage() {
   const { patientId, uploadGroupId } = useParams();
   const [selectedFileId, setSelectedFileId] = useState<number | null>(null);
+  const [activeTool, setActiveTool] = useState<DicomActiveTool | null>(
+    DICOM_TOOLS.PAN,
+  );
+  const [resetView, setResetView] = useState(0);
+
   const navigate = useNavigate();
+
+  const { data: patient } = useGetPatientByIdQuery(Number(patientId));
 
   const {
     data: dicomFiles = [],
@@ -78,12 +92,24 @@ export default function PatientImagesPage() {
         {/* CENTER VIEWPORT */}
         <main className="tv-dicom-center">
           <div className="tv-dicom-viewport">
-            {activeFileId !== null && <DicomViewport fileId={activeFileId} />}
+            {activeFileId !== null && (
+              <DicomViewport
+                fileId={activeFileId}
+                activeTool={activeTool}
+                resetView={resetView}
+              />
+            )}
 
-            <DicomOverlay />
+            {patient && <DicomOverlay patient={patient} />}
 
             {/* FLOATING TOOLBAR */}
-            <DicomToolbar />
+            <DicomToolbar
+              activeTool={activeTool}
+              onToolChange={setActiveTool}
+              onReset={() => {
+                setResetView((value) => value + 1);
+              }}
+            />
           </div>
         </main>
       </div>

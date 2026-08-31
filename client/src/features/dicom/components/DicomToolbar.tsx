@@ -2,14 +2,34 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faExpand,
   faHand,
-  faMagnifyingGlassMinus,
-  faMagnifyingGlassPlus,
+  faMagnifyingGlass,
+  faRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
-export default function DicomToolbar() {
+import {
+  DICOM_TOOLS,
+  type DicomActiveTool,
+} from "../../../constants/dicomTools";
+
+interface DicomToolbarProps {
+  activeTool: DicomActiveTool;
+  onToolChange: (tool: DicomActiveTool) => void;
+  onReset:() => void;
+}
+
+export default function DicomToolbar({
+  activeTool,
+  onToolChange,
+  onReset,
+}: DicomToolbarProps) {
   return (
     <div className="tv-dicom-floating-tools">
       {/* Pan */}
-      <button type="button" className="active" aria-label="Pan">
+      <button
+        type="button"
+        aria-label="Pan"
+        className={activeTool === DICOM_TOOLS.PAN ? "active" : ""}
+        onClick={() => onToolChange(DICOM_TOOLS.PAN)}
+      >
         <FontAwesomeIcon icon={faHand} />
       </button>
 
@@ -18,20 +38,22 @@ export default function DicomToolbar() {
         <FontAwesomeIcon icon={faArrowPointer} />
       </button> */}
 
-      {/* Zoom Out */}
-      <button type="button" aria-label="Zoom Out">
-        <FontAwesomeIcon icon={faMagnifyingGlassMinus} />
+      {/* Zoom */}
+      <button
+        type="button"
+        aria-label="Zoom Out"
+        className={activeTool === DICOM_TOOLS.ZOOM ? "active" : ""}
+        onClick={() => onToolChange(DICOM_TOOLS.ZOOM)}
+      >
+        <FontAwesomeIcon icon={faMagnifyingGlass} />
       </button>
 
-      {/* Zoom In */}
-      <button type="button" aria-label="Zoom In">
-        <FontAwesomeIcon icon={faMagnifyingGlassPlus} />
+     
+      {/* Actual Size */}
+      <button type="button" aria-label="Actual Size"
+      onClick={() => onReset()}>
+        <FontAwesomeIcon icon={faRotateLeft} />
       </button>
-
-      {/* Actual Size 
-      <button type="button" aria-label="Actual Size">
-        1:1
-      </button>*/}
 
       {/* Fullscreen */}
       <button type="button" aria-label="Fullscreen">

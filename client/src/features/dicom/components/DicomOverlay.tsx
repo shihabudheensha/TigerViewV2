@@ -1,14 +1,28 @@
-export default function DicomOverlay() {
+import { calculateAge } from "../../../utils/ageUtils";
+import type { Patient } from "../../patients/types";
+
+interface DicomOverlayProps {
+  patient: Patient;
+}
+export default function DicomOverlay({ patient, }: DicomOverlayProps) {
   return (
     <>
       <div className="tv-dicom-patient-info">
-        <span>PAT-1001</span>
+        <span>{patient.patientCode}</span>
 
-        <span>John Doe</span>
+        <span>
+          {patient.firstName} {patient.lastName}
+        </span>
 
-        <span>M | 39Y</span>
+        <span>{patient.genderName?.[0]} | {calculateAge(patient.dateOfBirth)} Y </span>
 
-        <span>12 Mar 1985</span>
+        <span>
+          {new Date(patient.dateOfBirth).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          })}
+        </span>
       </div>
 
       {/* <div className="tv-dicom-image-info-overlay">
