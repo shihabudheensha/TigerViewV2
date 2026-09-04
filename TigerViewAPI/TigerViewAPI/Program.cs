@@ -25,6 +25,7 @@ builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddSeeders();
 builder.Services.AddRepositories();
 builder.Services.AddServices();
+builder.Services.AddBackgroundServices();
 builder.Services.AddAuthenticationServices(builder.Configuration);
 builder.AddDicomConfiguration();
 

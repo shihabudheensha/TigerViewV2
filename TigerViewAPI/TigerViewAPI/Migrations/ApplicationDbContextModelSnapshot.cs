@@ -114,6 +114,69 @@ namespace TigerViewAPI.Migrations
                     b.ToTable("dicom_images", (string)null);
                 });
 
+            modelBuilder.Entity("TigerViewAPI.Entities.Dicom.DicomPacsJob", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AttemptCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("attempt_count");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("DicomImageId")
+                        .HasColumnType("int")
+                        .HasColumnName("dicom_image_id");
+
+                    b.Property<string>("LastError")
+                        .HasColumnType("longtext")
+                        .HasColumnName("last_error");
+
+                    b.Property<DateTimeOffset?>("NextRetryAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("next_retry_at");
+
+                    b.Property<int>("PacsServerConfigId")
+                        .HasColumnType("int")
+                        .HasColumnName("pacs_server_config_id");
+
+                    b.Property<DateTimeOffset?>("StartedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("started_at");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DicomImageId")
+                        .IsUnique();
+
+                    b.HasIndex("PacsServerConfigId");
+
+                    b.HasIndex("DicomImageId", "PacsServerConfigId")
+                        .IsUnique();
+
+                    b.HasIndex("Status", "NextRetryAt");
+
+                    b.ToTable("dicom_pacs_jobs", (string)null);
+                });
+
             modelBuilder.Entity("TigerViewAPI.Entities.Dicom.DicomSeries", b =>
                 {
                     b.Property<int>("Id")
@@ -228,6 +291,95 @@ namespace TigerViewAPI.Migrations
                     b.HasIndex("UploadedBy");
 
                     b.ToTable("dicom_upload_groups", (string)null);
+                });
+
+            modelBuilder.Entity("TigerViewAPI.Entities.Pacs.PacsServerConfig", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AutoSend")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("auto_send");
+
+                    b.Property<string>("CalledAeTitle")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("varchar(16)")
+                        .HasColumnName("called_ae_title");
+
+                    b.Property<string>("CallingAeTitle")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("varchar(16)")
+                        .HasColumnName("calling_ae_title");
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_on");
+
+                    b.Property<int?>("DeletedBy")
+                        .HasColumnType("int")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("deleted_on");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted");
+
+                    b.Property<int?>("ModifiedBy")
+                        .HasColumnType("int")
+                        .HasColumnName("modified_by");
+
+                    b.Property<DateTimeOffset?>("ModifiedOn")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("modified_on");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("PacsServerAddress")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("pacs_server_address");
+
+                    b.Property<int>("Port")
+                        .HasColumnType("int")
+                        .HasColumnName("port");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("DeletedBy");
+
+                    b.HasIndex("ModifiedBy");
+
+                    b.ToTable("pacs_server_configs", (string)null);
                 });
 
             modelBuilder.Entity("TigerViewAPI.Entities.Patients.BloodGroup", b =>
@@ -530,6 +682,25 @@ namespace TigerViewAPI.Migrations
                     b.Navigation("Series");
                 });
 
+            modelBuilder.Entity("TigerViewAPI.Entities.Dicom.DicomPacsJob", b =>
+                {
+                    b.HasOne("TigerViewAPI.Entities.Dicom.DicomImage", "DicomImage")
+                        .WithOne()
+                        .HasForeignKey("TigerViewAPI.Entities.Dicom.DicomPacsJob", "DicomImageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TigerViewAPI.Entities.Pacs.PacsServerConfig", "PacsServerConfig")
+                        .WithMany()
+                        .HasForeignKey("PacsServerConfigId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DicomImage");
+
+                    b.Navigation("PacsServerConfig");
+                });
+
             modelBuilder.Entity("TigerViewAPI.Entities.Dicom.DicomSeries", b =>
                 {
                     b.HasOne("TigerViewAPI.Entities.Dicom.DicomStudy", "Study")
@@ -544,7 +715,7 @@ namespace TigerViewAPI.Migrations
             modelBuilder.Entity("TigerViewAPI.Entities.Dicom.DicomStudy", b =>
                 {
                     b.HasOne("TigerViewAPI.Entities.Patients.Patient", null)
-                        .WithMany()
+                        .WithMany("DicomStudies")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -558,11 +729,32 @@ namespace TigerViewAPI.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TigerViewAPI.Entities.Users.User", null)
+                    b.HasOne("TigerViewAPI.Entities.Users.User", "UploadedByUser")
                         .WithMany()
                         .HasForeignKey("UploadedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("UploadedByUser");
+                });
+
+            modelBuilder.Entity("TigerViewAPI.Entities.Pacs.PacsServerConfig", b =>
+                {
+                    b.HasOne("TigerViewAPI.Entities.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TigerViewAPI.Entities.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("DeletedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TigerViewAPI.Entities.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("ModifiedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("TigerViewAPI.Entities.Patients.Patient", b =>
@@ -618,6 +810,11 @@ namespace TigerViewAPI.Migrations
             modelBuilder.Entity("TigerViewAPI.Entities.Dicom.DicomStudy", b =>
                 {
                     b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("TigerViewAPI.Entities.Patients.Patient", b =>
+                {
+                    b.Navigation("DicomStudies");
                 });
 #pragma warning restore 612, 618
         }

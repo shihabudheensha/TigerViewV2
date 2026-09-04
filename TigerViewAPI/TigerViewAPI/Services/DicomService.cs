@@ -6,6 +6,7 @@ using TigerViewAPI.DTOs.Dicom;
 using TigerViewAPI.DTOs.Patients;
 using TigerViewAPI.Entities.Dicom;
 using TigerViewAPI.Entities.Patients;
+using TigerViewAPI.Repositories;
 using TigerViewAPI.Repositories.Interfaces;
 using TigerViewAPI.Services.Interfaces;
 
@@ -19,12 +20,18 @@ namespace TigerViewAPI.Services
         private readonly IDicomParserService _dicomParserService;
         private readonly IDicomStorageService _dicomStorageService;
         private readonly IDicomThumbnailService _dicomThumbnailService;
+        private readonly IDicomPacsService _dicomPacsService;
+        private readonly IDicomPacsJobRepository _dicomPacsJobRepository;
+        private readonly IPacsServerConfigRepository _pacsServerConfigRepository;
         public DicomService(ICurrentUserService currentUserService,
             IPatientRepository patientRepository,
             IDicomRepository dicomRepository,
             IDicomParserService dicomParserService,
             IDicomStorageService dicomStorageService,
-            IDicomThumbnailService dicomThumbnailService)
+            IDicomThumbnailService dicomThumbnailService,
+            IDicomPacsService dicomPacsService,
+            IDicomPacsJobRepository dicomPacsJobRepository,
+            IPacsServerConfigRepository pacsServerConfigRepository)
         {
             _currentUserService = currentUserService;
             _patientRepository = patientRepository;
@@ -32,6 +39,9 @@ namespace TigerViewAPI.Services
             _dicomParserService = dicomParserService;
             _dicomStorageService = dicomStorageService;
             _dicomThumbnailService = dicomThumbnailService;
+            _dicomPacsService = dicomPacsService;
+            _dicomPacsJobRepository = dicomPacsJobRepository;
+            _pacsServerConfigRepository = pacsServerConfigRepository;
         }
         public async Task<CreateDicomUploadResponse> CreateUploadAsync(CreateDicomUploadRequest request)
         {
@@ -176,6 +186,32 @@ namespace TigerViewAPI.Services
                 Stream = stream,
             };
         }
+        public async Task SendDicomToPacsAsync(int imageId)
+        {
+            var image = await _dicomRepository.GetImageByIdAsync(imageId);
+
+            if (image is null)
+                throw new NotFoundException("DICOM image not found.");
+
+            if (string.IsNullOrWhiteSpace(image.FilePath))
+                throw new NotFoundException("DICOM file path not found.");
+
+            if (!File.Exists(image.FilePath))
+                throw new NotFoundException("DICOM file not found.");
+
+            var dicomFile = await DicomFile.OpenAsync(image.FilePath);
+
+            const string pacsHost = "192.168.4.97";
+            const int pacsPort = 4000;
+            const string callingAeTitle = "TIGERVIEW";
+            const string calledAeTitle = "MY_SCP";
+
+            await _dicomPacsService.SendAsync(dicomFile,
+                pacsHost,
+                pacsPort,
+                callingAeTitle,
+                calledAeTitle);
+        }
         private static void ValidateUploadRequest(UploadDicomFilesRequest request)
         {
             if (request.Files.Count == 0)
@@ -298,6 +334,24 @@ namespace TigerViewAPI.Services
                 };
 
                 await _dicomRepository.AddImageAsync(image);
+
+                // adding dicom pacs jobs
+                var pacsServers = await _pacsServerConfigRepository
+                    .GetAutoSendServersAsync();
+
+                var now = DateTimeOffset.UtcNow;
+
+                var pacsJobs = pacsServers
+                    .Select(pacsServer => new DicomPacsJob
+                    {
+                        DicomImage = image,
+                        PacsServerConfigId = pacsServer.Id,
+                        Status = DicomPacsJobStatus.Pending,
+                        AttemptCount = 0,
+                        CreatedAt = now
+                    }).ToList();
+
+                await _dicomPacsJobRepository.AddRangeAsync(pacsJobs);
 
                 await _dicomRepository.SaveChangesAsync();
 

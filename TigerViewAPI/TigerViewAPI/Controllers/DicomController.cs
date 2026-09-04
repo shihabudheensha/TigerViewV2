@@ -109,5 +109,17 @@ namespace TigerViewAPI.Controllers
                 enableRangeProcessing: true
             );
         }
+        [HttpPost("pacs/test-send/{imageId:int}")]
+        [Authorize]
+        public async Task<IActionResult> TestSendToPacs(int imageId)
+        {
+            await _dicomService.SendDicomToPacsAsync(imageId);
+
+            return Ok(new
+            {
+                success = true,
+                message = "DICOM file sent successfully to PACS."
+            });
+        }
     }
 }

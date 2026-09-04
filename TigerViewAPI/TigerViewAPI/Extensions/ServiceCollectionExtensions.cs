@@ -6,6 +6,7 @@ using TigerViewAPI.Repositories;
 using TigerViewAPI.Repositories.Interfaces;
 using TigerViewAPI.Seeders;
 using TigerViewAPI.Services;
+using TigerViewAPI.Services.Background;
 using TigerViewAPI.Services.Interfaces;
 
 namespace TigerViewAPI.Extensions
@@ -84,8 +85,17 @@ namespace TigerViewAPI.Extensions
             services.AddScoped<IDicomParserService, DicomParserService>();
             services.AddScoped<IDicomStorageService, DicomStorageService>();
             services.AddScoped<IDicomThumbnailService,DicomThumbnailService>();
+            services.AddScoped<IDicomPacsService, DicomPacsService>();
+            services.AddScoped<IDicomPacsJobRepository, DicomPacsJobRepository>();
+            services.AddScoped<IPacsServerConfigRepository,PacsServerConfigRepository>();
             return services;
         }
-       
+        public static IServiceCollection AddBackgroundServices(this IServiceCollection services)
+        {
+           services.AddHostedService<PacsBackgroundService>();
+
+            return services;
+        }
+
     }
 }

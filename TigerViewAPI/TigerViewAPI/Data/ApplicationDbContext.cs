@@ -2,6 +2,7 @@
 using System.Security.Cryptography.X509Certificates;
 using TigerViewAPI.Entities.Authentication;
 using TigerViewAPI.Entities.Dicom;
+using TigerViewAPI.Entities.Pacs;
 using TigerViewAPI.Entities.Patients;
 using TigerViewAPI.Entities.Users;
 
@@ -25,6 +26,8 @@ namespace TigerViewAPI.Data
         public DbSet<DicomStudy> DicomStudies { get; set; }
         public DbSet<DicomSeries> DicomSeries { get; set; }
         public DbSet<DicomImage> DicomImages { get; set; }
+        public DbSet<DicomPacsJob> DicomPacsJobs { get; set; }
+        public DbSet<PacsServerConfig> PacsServerConfigs { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

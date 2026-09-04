@@ -147,6 +147,9 @@ export default function DicomUploadPage() {
             type: "PatientDicomSummary",
             id: patientId,
           },
+          { type: "Patients", 
+            id: "LIST" 
+          },
         ]),
       );
     } catch (error) {
