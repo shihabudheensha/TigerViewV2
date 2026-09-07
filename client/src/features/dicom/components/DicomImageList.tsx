@@ -7,12 +7,16 @@ interface DicomImageListProps {
   files: DicomFile[];
   selectedFileId: number | null;
   onSelect: (fileId: number) => void;
+  selectedFileIds: number[];
+  onFileSelection: (fileId: number) => void;
 }
 
 export default function DicomImageList({
   files,
   selectedFileId,
   onSelect,
+  selectedFileIds,
+  onFileSelection,
 }: DicomImageListProps) {
   return (
     <aside className="tv-dicom-series-panel">
@@ -22,17 +26,27 @@ export default function DicomImageList({
         <FontAwesomeIcon icon={faChevronDown} />
       </div>
 
+    
+
       {/* IMAGE LIST */}
       <div className="tv-dicom-image-list">
         {files.map((file, index) => {
           const isSelected = file.id === selectedFileId;
-
+          const isChecked = selectedFileIds.includes(file.id);
           return (
             <div
               key={file.id}
               className={`tv-dicom-image-row ${isSelected ? "active" : ""}`}
               onClick={() => onSelect(file.id)}
             >
+              <input
+                className="tv-dicom-checkbox"
+                type="checkbox"
+                checked={isChecked}
+                onChange={() => onFileSelection(file.id)}
+                onClick={(e) => e.stopPropagation()}
+              />
+
               <span className="tv-dicom-image-number">{index + 1}</span>
 
               <div className="tv-dicom-thumb">

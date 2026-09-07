@@ -186,6 +186,99 @@ namespace TigerViewAPI.Services
                 Stream = stream,
             };
         }
+        public async Task<SendDicomToPacsResponse> SendDicomToPacsAsync(SendDicomToPacsRequest request)
+        {
+            var pacsServer = await _pacsServerConfigRepository.GetByIdAsync(request.PacsServerId);
+
+            if (pacsServer == null || pacsServer.IsDeleted || !pacsServer.IsActive)
+                throw new NotFoundException("The selected PACS server is not available.");
+
+            var imageIds = request.DicomImageIds.Distinct().ToList();
+
+            var images = await _dicomRepository.GetByIdsAsync(imageIds);
+
+            var existingJobs = await _dicomPacsJobRepository
+                .GetByImageIdsAndPacsServerAsync(imageIds,request.PacsServerId);
+
+            var existingJobByImageId = existingJobs.ToDictionary(x => x.DicomImageId);
+
+            var response = new SendDicomToPacsResponse
+            {
+                TotalSelected = imageIds.Count
+            };
+
+            var newJobs = new List<DicomPacsJob>();
+            var now = DateTimeOffset.UtcNow;
+
+            foreach (var imageId in imageIds)
+            {
+                var image = images.FirstOrDefault(x => x.Id == imageId);
+
+                if (image == null)
+                {
+                    response.NotFound++;
+                    response.NotFoundImageIds.Add(imageId);
+                    continue;
+                }
+
+                if (existingJobByImageId.TryGetValue(imageId,out var existingJob))
+                {
+                    switch (existingJob.Status)
+                    {
+                        case DicomPacsJobStatus.Sent:
+
+                            response.AlreadySent++;
+                            response.AlreadySentImageIds.Add(imageId);
+
+                            break;
+
+                        case DicomPacsJobStatus.Pending:
+                        case DicomPacsJobStatus.Processing:
+
+                            response.AlreadyQueued++;
+                            response.AlreadyQueuedImageIds.Add(imageId);
+
+                            break;
+
+                        case DicomPacsJobStatus.Failed:
+
+                            existingJob.Status = DicomPacsJobStatus.Pending;
+                            existingJob.NextRetryAt = null;
+                            existingJob.LastError = null;
+                            existingJob.CompletedAt = null;
+
+                            response.Retried++;
+                            response.RetriedImageIds.Add(imageId);
+
+                            break;
+                    }
+
+                    continue;
+                }
+
+                newJobs.Add(new DicomPacsJob
+                {
+                    DicomImageId = imageId,
+                    PacsServerConfigId = request.PacsServerId,
+                    Status = DicomPacsJobStatus.Pending,
+                    AttemptCount = 0,
+                    NextRetryAt = null,
+                    LastError = null,
+                    CreatedAt = now
+                });
+
+                response.JobsCreated++;
+                response.QueuedImageIds.Add(imageId);
+            }
+
+            if (newJobs.Count > 0)
+            {
+                await _dicomPacsJobRepository.AddRangeAsync(newJobs);
+                await _dicomPacsJobRepository.SaveChangesAsync();
+            }
+
+            return response;
+        }
         public async Task SendDicomToPacsAsync(int imageId)
         {
             var image = await _dicomRepository.GetImageByIdAsync(imageId);

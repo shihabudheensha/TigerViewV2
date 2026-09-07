@@ -64,5 +64,17 @@ namespace TigerViewAPI.Repositories
 
             await _context.SaveChangesAsync();
         }
+        public async Task<List<DicomPacsJob>> GetByImageIdsAndPacsServerAsync(List<int> dicomImageIds,
+            int pacsServerId)
+        {
+            return await _context.DicomPacsJobs
+                .Where(x => dicomImageIds.Contains(x.DicomImageId) && 
+                x.PacsServerConfigId == pacsServerId).ToListAsync();
+        }
+        
+        public async Task SaveChangesAsync()
+        {
+            await _context.SaveChangesAsync();
+        }
     }
 }

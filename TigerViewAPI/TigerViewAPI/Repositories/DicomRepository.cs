@@ -130,6 +130,12 @@ namespace TigerViewAPI.Repositories
                 .AsNoTracking()
                 .SingleOrDefaultAsync(x => x.Id == imageId);
         }
+        public async Task<List<DicomImage>> GetByIdsAsync(List<int> ids)
+        {
+            return await _context.DicomImages
+                .Where(x => ids.Contains(x.Id))
+                .ToListAsync();
+        }
         public async Task<IDbContextTransaction> BeginTransactionAsync()
         {
             return await _context.Database.BeginTransactionAsync();

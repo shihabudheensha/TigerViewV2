@@ -1,4 +1,5 @@
 ﻿using FellowOakDicom;
+using TigerViewAPI.DTOs.Pacs;
 
 namespace TigerViewAPI.Services.Interfaces
 {
@@ -9,5 +10,6 @@ namespace TigerViewAPI.Services.Interfaces
             int pacsPort,
             string callingAeTitle,
             string calledAeTitle);
+        Task<List<PacsServerResponse>> GetAvailableServersAsync();
     }
 }

@@ -2,6 +2,9 @@ import { api } from "../../services/api";
 import type {
   CreateUploadGroupRequest,
   CreateUploadGroupResponse,
+  PacsServer,
+  SendDicomToPacsRequest,
+  SendDicomToPacsResponse,
   UploadDicomBatchRequest,
   UploadDicomBatchResponse,
 } from "./dicomTypes";
@@ -36,8 +39,28 @@ export const dicomApi = api.injectEndpoints({
         };
       },
     }),
+    getAvailablePacsServers: builder.query<PacsServer[], void>({
+      query: () => ({
+        url: "/PacsServers/available",
+        method: "GET",
+      }),
+    }),
+    sendDicomToPacs: builder.mutation<
+      SendDicomToPacsResponse,
+      SendDicomToPacsRequest
+    >({
+      query: (body) => ({
+        url: "/dicom/pacs/send",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
-export const { useCreateUploadGroupMutation, useUploadDicomBatchMutation } =
-  dicomApi;
+export const {
+  useCreateUploadGroupMutation,
+  useUploadDicomBatchMutation,
+  useGetAvailablePacsServersQuery,
+  useSendDicomToPacsMutation,
+} = dicomApi;

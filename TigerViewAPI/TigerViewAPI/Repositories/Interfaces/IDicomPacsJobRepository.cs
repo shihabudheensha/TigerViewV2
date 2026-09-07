@@ -15,5 +15,7 @@ namespace TigerViewAPI.Repositories.Interfaces
         Task ScheduleRetryAsync(DicomPacsJob job,DateTimeOffset nextRetryAt,string error);
 
         Task MarkFailedAsync(DicomPacsJob job,string error);
+        Task<List<DicomPacsJob>> GetByImageIdsAndPacsServerAsync(List<int> dicomImageIds,int pacsServerId);
+        Task SaveChangesAsync();
     }
 }

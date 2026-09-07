@@ -3,6 +3,7 @@ import {
   faArrowLeft,
   faArrowRight,
   faExpand,
+  faUpload,
 } from "@fortawesome/free-solid-svg-icons";
 
 interface DicomViewerTopBarProps {
@@ -11,6 +12,8 @@ interface DicomViewerTopBarProps {
   onPrevious: () => void;
   onNext: () => void;
   onBack: () => void;
+  selectedFileIds: number[];
+  onSendToPacs: ()=> void;
 }
 
 export default function DicomViewerTopBar({
@@ -19,6 +22,8 @@ export default function DicomViewerTopBar({
   onPrevious,
   onNext,
   onBack,
+  selectedFileIds,
+   onSendToPacs,
 }: DicomViewerTopBarProps) {
   return (
     <div className="tv-dicom-topbar">
@@ -59,6 +64,17 @@ export default function DicomViewerTopBar({
       </div>
 
       <div className="tv-dicom-top-actions">
+        <button
+          className="tv-dicom-btn tv-thumbnail-toggle"
+          disabled={selectedFileIds.length === 0}
+          onClick={onSendToPacs}
+        >
+          <FontAwesomeIcon icon={faUpload} />
+          <span>
+            Send To PACS{" "}
+            {selectedFileIds.length > 0 && <>( {selectedFileIds.length} )</>}{" "}
+          </span>
+        </button>
         <button
           type="button"
           className="tv-dicom-icon-btn"

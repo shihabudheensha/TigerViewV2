@@ -26,8 +26,8 @@ namespace TigerViewAPI.Repositories.Interfaces
         SortOrder sortOrder);
 
         Task<List<DicomImageListResponse>> GetImagesByUploadGroupIdAsync(int uploadGroupId);
-
         Task<DicomImage?> GetImageByIdAsync(int imageId);
+        Task<List<DicomImage>> GetByIdsAsync(List<int> ids);
         Task SaveChangesAsync();
     }
 }

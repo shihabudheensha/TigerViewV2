@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TigerViewAPI.Data;
 using TigerViewAPI.DTOs.Dicom;
+using TigerViewAPI.Services;
 using TigerViewAPI.Services.Interfaces;
 
 namespace TigerViewAPI.Controllers
@@ -64,6 +65,15 @@ namespace TigerViewAPI.Controllers
             return File(result.Stream,
                 "image/jpeg",
                 result.FileName);
+        }
+
+        [HttpPost("pacs/send")]
+        [Authorize]
+        public async Task<IActionResult> SendDicomToPacs([FromBody] SendDicomToPacsRequest request)
+        {
+            var response = await _dicomService.SendDicomToPacsAsync(request);
+
+            return Ok(response);
         }
 
         [HttpGet("test/{fileId:int}")]

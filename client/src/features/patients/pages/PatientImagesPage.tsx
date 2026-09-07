@@ -13,10 +13,18 @@ import {
   DICOM_TOOLS,
   type DicomActiveTool,
 } from "../../../constants/dicomTools";
+import SendToPacsModal from "../../dicom/components/SendToPacsModal";
+import type { SendDicomToPacsResponse } from "../../dicom/dicomTypes";
+import SendToPacsResultModal from "../../dicom/components/SendToPacsResultModal";
 
 export default function PatientImagesPage() {
   const { patientId, uploadGroupId } = useParams();
   const [selectedFileId, setSelectedFileId] = useState<number | null>(null);
+  const [selectedFileIds, setSelectedFileIds] = useState<number[]>([]);
+  const [isPacsModalOpen, setIsPacsModalOpen] = useState(false);
+  const [pacsSendResult, setPacsSendResult] =
+    useState<SendDicomToPacsResponse | null>(null);
+  const [isPacsResultModalOpen, setIsPacsResultModalOpen] = useState(false);
   const [activeTool, setActiveTool] = useState<DicomActiveTool | null>(
     DICOM_TOOLS.PAN,
   );
@@ -56,6 +64,14 @@ export default function PatientImagesPage() {
     navigate(`/patients/${patientId}`);
   };
 
+  const handleFileSelection = (fileId: number) => {
+    setSelectedFileIds((prev) =>
+      prev.includes(fileId)
+        ? prev.filter((id) => id !== fileId)
+        : [...prev, fileId],
+    );
+  };
+
   if (isLoading) {
     return <div>Loading Files...</div>;
   }
@@ -79,6 +95,8 @@ export default function PatientImagesPage() {
         onPrevious={handlePrevious}
         onNext={handleNext}
         onBack={handleBack}
+        selectedFileIds={selectedFileIds}
+        onSendToPacs={() => setIsPacsModalOpen(true)}
       />
 
       <div className="tv-dicom-layout">
@@ -87,6 +105,8 @@ export default function PatientImagesPage() {
           files={dicomFiles}
           selectedFileId={activeFileId}
           onSelect={setSelectedFileId}
+          selectedFileIds={selectedFileIds}
+          onFileSelection={handleFileSelection}
         />
 
         {/* CENTER VIEWPORT */}
@@ -113,6 +133,26 @@ export default function PatientImagesPage() {
           </div>
         </main>
       </div>
+
+      {isPacsModalOpen && (
+        <SendToPacsModal
+          selectedFileIds={selectedFileIds}
+          onClose={() => setIsPacsModalOpen(false)}
+          onSendComplete={(result) => {
+            setPacsSendResult(result);
+            setSelectedFileIds([]);
+            setIsPacsModalOpen(false);
+            setIsPacsResultModalOpen(true);
+          }}
+        />
+      )}
+
+      {isPacsResultModalOpen && (
+        <SendToPacsResultModal
+          result={pacsSendResult}
+          onClose={() => setIsPacsResultModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

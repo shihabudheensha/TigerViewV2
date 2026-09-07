@@ -7091,1549 +7091,3003 @@ a:focus-visible {
   overflow: hidden;
 }
 
-
 /* =========================================================
    TIGERVIEW DICOM VIEWER
    LIGHT MEDICAL THEME
 ========================================================= */
 
 .tv-dicom-viewer {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
 
-    color: #17233c;
+  color: #17233c;
 
-    font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 
-    font-size: 13px;
+  font-size: 13px;
 }
-
 
 /* =========================================================
    TOP CONTROL BAR
 ========================================================= */
 
 .tv-dicom-topbar {
-    height: 58px;
+  height: 58px;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    gap: 12px;
-    margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
-
 
 /* =========================================================
    COMMON BUTTON
 ========================================================= */
 
 .tv-dicom-btn {
-    height: 40px;
+  height: 40px;
 
-    padding: 0 15px;
+  padding: 0 15px;
 
-    border: 1px solid #d6dee9;
-    border-radius: 6px;
+  border: 1px solid #d6dee9;
+  border-radius: 6px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #1b2942;
+  color: #1b2942;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 12px;
-    font-weight: 500;
+  font-size: 12px;
+  font-weight: 500;
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    gap: 9px;
+  gap: 9px;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    white-space: nowrap;
+  white-space: nowrap;
 
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .tv-dicom-btn:hover {
-    background: #f6f9fc;
-    border-color: #b9c7d8;
+  background: #f6f9fc;
+  border-color: #b9c7d8;
 }
 
 .tv-dicom-btn i {
-    font-size: 12px;
+  font-size: 12px;
 }
-
 
 /* =========================================================
    NAVIGATION
 ========================================================= */
 
 .tv-dicom-navigation {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 20px;
+  gap: 20px;
 }
 
 .tv-dicom-counter {
-    min-width: 86px;
+  min-width: 86px;
 
-    text-align: center;
+  text-align: center;
 
-    color: #43516a;
+  color: #43516a;
 
-    font-size: 12px;
+  font-size: 12px;
 }
-
 
 /* =========================================================
    TOP RIGHT
 ========================================================= */
 
 .tv-dicom-top-actions {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 10px;
+  gap: 10px;
 }
 
 .tv-dicom-icon-btn {
-    width: 40px;
-    height: 40px;
+  width: 40px;
+  height: 40px;
 
-    border: 1px solid #d6dee9;
-    border-radius: 6px;
+  border: 1px solid #d6dee9;
+  border-radius: 6px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #24334d;
+  color: #24334d;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition: 0.15s ease;
+  transition: 0.15s ease;
 }
 
 .tv-dicom-icon-btn:hover {
-    background: #f6f9fc;
-    border-color: #b9c7d8;
+  background: #f6f9fc;
+  border-color: #b9c7d8;
 }
-
 
 /* =========================================================
    MAIN LAYOUT
 ========================================================= */
 
 .tv-dicom-layout {
-    width: 100%;
-    min-width: 0;
+  width: 100%;
+  min-width: 0;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        232px
-        minmax(0, 1fr)
-        0px;
+  grid-template-columns:
+    232px
+    minmax(0, 1fr)
+    0px;
 
-    gap: 12px;
+  gap: 12px;
 }
-
 
 /* =========================================================
    LEFT SERIES PANEL
 ========================================================= */
 
 .tv-dicom-series-panel {
-    height: calc(100vh - 200px);
+  height: calc(100vh - 200px);
 
-    min-height: 580px;
+  min-height: 580px;
 
-    border: 1px solid #dce3ec;
-    border-radius: 7px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    box-shadow:
-        0 1px 3px rgba(22, 34, 55, 0.04);
+  box-shadow: 0 1px 3px rgba(22, 34, 55, 0.04);
 }
-
 
 /* =========================================================
    PANEL HEADER
 ========================================================= */
 
 .tv-dicom-panel-title {
-    height: 51px;
+  height: 51px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    padding: 0 14px;
+  padding: 0 14px;
 
-    border-bottom: 1px solid #e4e9f0;
+  border-bottom: 1px solid #e4e9f0;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    color: #1a2942;
+  color: #1a2942;
 
-    font-size: 13px;
-    font-weight: 600;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .tv-dicom-panel-title i {
-    color: #64748b;
+  color: #64748b;
 
-    font-size: 10px;
+  font-size: 10px;
 }
-
 
 /* =========================================================
    STUDY
 ========================================================= */
 
 .tv-dicom-study {
-    min-height: 58px;
+  min-height: 58px;
 
-    padding: 8px 12px;
+  padding: 8px 12px;
 
-    border-bottom: 1px solid #e5eaf1;
+  border-bottom: 1px solid #e5eaf1;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 9px;
+  gap: 9px;
 }
 
 .tv-dicom-study-icon {
-    color: #64748b;
+  color: #64748b;
 
-    font-size: 14px;
+  font-size: 14px;
 }
 
 .tv-dicom-study-text {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    gap: 4px;
+  gap: 4px;
 }
 
 .tv-dicom-study-text div {
-    color: #1c2a43;
+  color: #1c2a43;
 
-    font-size: 11px;
-    font-weight: 600;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .tv-dicom-study-text span {
-    color: #68778b;
+  color: #68778b;
 
-    font-size: 9px;
+  font-size: 9px;
 }
 
 .tv-dicom-badge {
-    min-width: 28px;
-    height: 24px;
+  min-width: 28px;
+  height: 24px;
 
-    padding: 0 6px;
+  padding: 0 6px;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #edf2f7;
+  background: #edf2f7;
 
-    color: #46566c;
+  color: #46566c;
 
-    font-size: 10px;
+  font-size: 10px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
 
 /* =========================================================
    SERIES
 ========================================================= */
 
 .tv-dicom-series {
-    min-height: 53px;
+  min-height: 53px;
 
-    padding: 8px 12px;
+  padding: 8px 12px;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 9px;
+  gap: 9px;
 
-    border-left: 3px solid transparent;
+  border-left: 3px solid transparent;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-dicom-series.active {
-    background: #edf5ff;
+  background: #edf5ff;
 
-    border-left-color: #1677e8;
+  border-left-color: #1677e8;
 }
 
 .tv-dicom-series-icon {
-    color: #1477e5;
+  color: #1477e5;
 
-    font-size: 14px;
+  font-size: 14px;
 }
 
 .tv-dicom-series-text {
-    flex: 1;
+  flex: 1;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    gap: 3px;
+  gap: 3px;
 }
 
 .tv-dicom-series-text strong {
-    color: #183052;
+  color: #183052;
 
-    font-size: 11px;
-    font-weight: 600;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .tv-dicom-series-text span {
-    color: #63738a;
+  color: #63738a;
 
-    font-size: 9px;
+  font-size: 9px;
 }
-
 
 /* =========================================================
    IMAGE LIST
 ========================================================= */
 
 .tv-dicom-image-list {
-    flex: 1;
+  flex: 1;
 
-    min-height: 0;
+  min-height: 0;
 
-    padding: 8px 5px;
+  padding: 8px 5px;
 
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
 .tv-dicom-image-list::-webkit-scrollbar {
-    width: 5px;
+  width: 5px;
 }
 
 .tv-dicom-image-list::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 .tv-dicom-image-list::-webkit-scrollbar-thumb {
-    background: #c8d1dd;
+  background: #c8d1dd;
 
-    border-radius: 10px;
+  border-radius: 10px;
 }
 
 .tv-dicom-image-list::-webkit-scrollbar-thumb:hover {
-    background: #aebaca;
+  background: #aebaca;
 }
-
 
 /* =========================================================
    IMAGE ROW
 ========================================================= */
 
 .tv-dicom-image-row {
-    position: relative;
+  position: relative;
 
-    min-height: 107px;
+  min-height: 107px;
 
-    margin-bottom: 8px;
+  margin-bottom: 8px;
 
-    padding: 7px;
+  padding: 7px;
 
-    border: 1px solid transparent;
+  border: 1px solid transparent;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        19px
-        105px
-        minmax(0, 1fr);
+  grid-template-columns:
+    19px
+    105px
+    minmax(0, 1fr);
 
-    gap: 6px;
+  gap: 6px;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .tv-dicom-image-row:hover {
-    background: #f5f8fb;
+  background: #f5f8fb;
 }
 
 .tv-dicom-image-row.active {
-    border-color: #147cff;
+  border-color: #147cff;
 
-    background: #f2f7ff;
+  background: #f2f7ff;
 }
-
 
 /* =========================================================
    IMAGE NUMBER
 ========================================================= */
 
 .tv-dicom-image-number {
-    color: #394b63;
+  color: #394b63;
 
-    font-size: 10px;
+  font-size: 10px;
 
-    line-height: 16px;
+  line-height: 16px;
 }
-
 
 /* =========================================================
    THUMBNAIL
 ========================================================= */
 
 .tv-dicom-thumb {
-    width: 105px;
-    height: 88px;
+  width: 105px;
+  height: 88px;
 
-    border: 1px solid #cbd5e1;
+  border: 1px solid #cbd5e1;
 
-    border-radius: 4px;
+  border-radius: 4px;
 
-    background: #000;
+  background: #000;
 
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .tv-dicom-thumb img {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    display: block;
+  display: block;
 
-    object-fit: cover;
+  object-fit: cover;
 }
-
 
 /* =========================================================
    IMAGE DETAILS
 ========================================================= */
 
 .tv-dicom-image-info {
-    min-width: 0;
+  min-width: 0;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    gap: 5px;
+  gap: 5px;
 }
 
 .tv-dicom-image-info strong {
-    color: #20314a;
+  color: #20314a;
 
-    font-size: 10px;
-    font-weight: 600;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .tv-dicom-image-info span {
-    color: #66768a;
+  color: #66768a;
 
-    font-size: 9px;
+  font-size: 9px;
 }
 
 .tv-dicom-selected-dot {
-    position: absolute;
+  position: absolute;
 
-    top: 11px;
-    right: 10px;
+  top: 11px;
+  right: 10px;
 
-    width: 9px;
-    height: 9px;
+  width: 9px;
+  height: 9px;
 
-    border-radius: 50%;
+  border-radius: 50%;
 
-    background: #147cff;
+  background: #147cff;
 }
-
 
 /* =========================================================
    LOAD MORE
 ========================================================= */
 
 .tv-dicom-load-more {
-    height: 38px;
+  height: 38px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    margin: 7px 10px 10px;
+  margin: 7px 10px 10px;
 
-    border: 1px solid #d4dde8;
+  border: 1px solid #d4dde8;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #243650;
+  color: #243650;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 11px;
+  font-size: 11px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    gap: 9px;
+  gap: 9px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-dicom-load-more:hover {
-    background: #f6f9fc;
+  background: #f6f9fc;
 }
-
 
 /* =========================================================
    CENTER
 ========================================================= */
 
 .tv-dicom-center {
-    min-width: 0;
+  min-width: 0;
 
-    min-height: 580px;
+  min-height: 580px;
 }
-
 
 /* =========================================================
    DICOM VIEWPORT
 ========================================================= */
 
 .tv-dicom-viewport {
-    position: relative;
+  position: relative;
 
-    width: 100%;
+  width: 100%;
 
-    height: calc(100vh - 200px);
+  height: calc(100vh - 200px);
 
-    min-height: 580px;
+  min-height: 580px;
 
-    border: 1px solid #cdd6e1;
+  border: 1px solid #cdd6e1;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    background: #000;
+  background: #000;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
 
 /* =========================================================
    DICOM IMAGE
 ========================================================= */
 
 .tv-dicom-main-image {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    object-fit: contain;
+  object-fit: contain;
 
-    display: block;
+  display: block;
 
-    user-select: none;
+  user-select: none;
 }
-
 
 /* =========================================================
    ORIENTATION
 ========================================================= */
 
 .tv-dicom-orientation {
-    position: absolute;
+  position: absolute;
 
-    top: 19px;
-    left: 20px;
+  top: 19px;
+  left: 20px;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    font-size: 25px;
-    font-weight: 500;
+  font-size: 25px;
+  font-weight: 500;
 }
-
 
 /* =========================================================
    PATIENT INFORMATION
 ========================================================= */
 
 .tv-dicom-patient-info {
-    position: absolute;
+  position: absolute;
 
-    top: 20px;
-    right: 20px;
+  top: 20px;
+  right: 20px;
 
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 
-    gap: 4px;
+  gap: 4px;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    font-size: 13px;
+  font-size: 13px;
 
-    line-height: 1.2;
+  line-height: 1.2;
 }
-
 
 /* =========================================================
    IMAGE INFORMATION
 ========================================================= */
 
 .tv-dicom-image-info-overlay {
-    position: absolute;
+  position: absolute;
 
-    left: 20px;
-    bottom: 58px;
+  left: 20px;
+  bottom: 58px;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    gap: 4px;
+  gap: 4px;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    font-size: 12px;
+  font-size: 12px;
 
-    line-height: 1.35;
+  line-height: 1.35;
 }
-
 
 /* =========================================================
    SCALE
 ========================================================= */
 
 .tv-dicom-scale {
-    position: absolute;
+  position: absolute;
 
-    right: 27px;
-    top: 50%;
+  right: 27px;
+  top: 50%;
 
-    transform: translateY(-50%);
+  transform: translateY(-50%);
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-    gap: 7px;
+  gap: 7px;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    font-size: 10px;
+  font-size: 10px;
 }
 
 .tv-scale-line {
-    position: relative;
+  position: relative;
 
-    width: 11px;
-    height: 145px;
+  width: 11px;
+  height: 145px;
 
-    border-left: 2px solid #ffffff;
-    border-top: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-top: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
 }
 
 .tv-scale-line span {
-    position: absolute;
+  position: absolute;
 
-    right: -1px;
+  right: -1px;
 
-    width: 7px;
-    height: 1px;
+  width: 7px;
+  height: 1px;
 
-    background: #ffffff;
+  background: #ffffff;
 }
 
 .tv-scale-line span:nth-child(1) {
-    top: 10%;
+  top: 10%;
 }
 
 .tv-scale-line span:nth-child(2) {
-    top: 27%;
+  top: 27%;
 }
 
 .tv-scale-line span:nth-child(3) {
-    top: 44%;
+  top: 44%;
 }
 
 .tv-scale-line span:nth-child(4) {
-    top: 61%;
+  top: 61%;
 }
 
 .tv-scale-line span:nth-child(5) {
-    top: 78%;
+  top: 78%;
 }
-
 
 /* =========================================================
    FLOATING VIEWER TOOLBAR
 ========================================================= */
 
 .tv-dicom-floating-tools {
-    position: absolute;
+  position: absolute;
 
-    left: 50%;
-    bottom: 8px;
+  left: 50%;
+  bottom: 8px;
 
-    transform: translateX(-50%);
+  transform: translateX(-50%);
 
-    padding: 7px;
+  padding: 7px;
 
-    border: 1px solid #394552;
+  border: 1px solid #394552;
 
-    border-radius: 8px;
+  border-radius: 8px;
 
-    background: rgba(17, 26, 36, 0.96);
+  background: rgba(17, 26, 36, 0.96);
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 5px;
+  gap: 5px;
 
-    box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
 }
 
 .tv-dicom-floating-tools button {
-    width: 39px;
-    height: 39px;
+  width: 39px;
+  height: 39px;
 
-    flex: 0 0 39px;
+  flex: 0 0 39px;
 
-    border: 1px solid #3a4856;
+  border: 1px solid #3a4856;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #111b25;
+  background: #111b25;
 
-    color: #e9eef4;
+  color: #e9eef4;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 12px;
+  font-size: 12px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-dicom-floating-tools button:hover {
-    background: #1d2a37;
+  background: #1d2a37;
 }
 
 .tv-dicom-floating-tools button.active {
-    border-color: #0868ed;
+  border-color: #0868ed;
 
-    background: #0868ed;
+  background: #0868ed;
 
-    color: #ffffff;
+  color: #ffffff;
 }
-
 
 /* =========================================================
    RIGHT TOOLS PANEL
 ========================================================= */
 
 .tv-dicom-tools-panel {
-    height: calc(100vh - 145px);
+  height: calc(100vh - 145px);
 
-    min-height: 580px;
+  min-height: 580px;
 
-    border: 1px solid #dce3eb;
+  border: 1px solid #dce3eb;
 
-    border-radius: 7px;
+  border-radius: 7px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    box-shadow:
-        0 1px 3px rgba(22, 34, 55, 0.04);
+  box-shadow: 0 1px 3px rgba(22, 34, 55, 0.04);
 }
-
 
 /* =========================================================
    TABS
 ========================================================= */
 
 .tv-dicom-tools-tabs {
-    height: 53px;
+  height: 53px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    border-bottom: 1px solid #e0e6ed;
+  border-bottom: 1px solid #e0e6ed;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
 
 .tv-dicom-tools-tabs button {
-    position: relative;
+  position: relative;
 
-    border: 0;
+  border: 0;
 
-    background: transparent;
+  background: transparent;
 
-    color: #263750;
+  color: #263750;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 12px;
+  font-size: 12px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-dicom-tools-tabs button.active {
-    color: #1478e8;
+  color: #1478e8;
 }
 
 .tv-dicom-tools-tabs button.active::after {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    left: 0;
-    right: 0;
+  left: 0;
+  right: 0;
 
-    bottom: -1px;
+  bottom: -1px;
 
-    height: 2px;
+  height: 2px;
 
-    background: #1478e8;
+  background: #1478e8;
 }
-
 
 /* =========================================================
    TOOLS BODY
 ========================================================= */
 
 .tv-dicom-tools-body {
-    flex: 1;
+  flex: 1;
 
-    min-height: 0;
+  min-height: 0;
 
-    padding: 0 14px;
+  padding: 0 14px;
 
-    overflow-y: auto;
+  overflow-y: auto;
 }
 
 .tv-dicom-tools-body::-webkit-scrollbar {
-    width: 5px;
+  width: 5px;
 }
 
 .tv-dicom-tools-body::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 .tv-dicom-tools-body::-webkit-scrollbar-thumb {
-    background: #c8d1dc;
+  background: #c8d1dc;
 
-    border-radius: 10px;
+  border-radius: 10px;
 }
-
 
 /* =========================================================
    TOOL SECTION
 ========================================================= */
 
 .tv-tool-section {
-    padding: 17px 4px;
+  padding: 17px 4px;
 
-    border-bottom: 1px solid #e1e7ee;
+  border-bottom: 1px solid #e1e7ee;
 }
 
 .tv-tool-section h3 {
-    margin: 0 0 13px;
+  margin: 0 0 13px;
 
-    color: #263650;
+  color: #263650;
 
-    font-size: 13px;
+  font-size: 13px;
 
-    font-weight: 600;
+  font-weight: 600;
 }
-
 
 /* =========================================================
    ZOOM
 ========================================================= */
 
 .tv-zoom-buttons {
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 
-    gap: 8px;
+  gap: 8px;
 }
 
 .tv-zoom-buttons button {
-    height: 43px;
+  height: 43px;
 
-    border: 1px solid #d2dce7;
+  border: 1px solid #d2dce7;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #263750;
+  color: #263750;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 13px;
+  font-size: 13px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition: 0.15s ease;
+  transition: 0.15s ease;
 }
 
 .tv-zoom-buttons button:hover {
-    background: #f4f7fa;
+  background: #f4f7fa;
 
-    border-color: #b8c6d5;
+  border-color: #b8c6d5;
 }
 
 .tv-zoom-value {
-    margin-top: 9px;
+  margin-top: 9px;
 
-    color: #263750;
+  color: #263750;
 
-    text-align: center;
+  text-align: center;
 
-    font-size: 12px;
+  font-size: 12px;
 }
-
 
 /* =========================================================
    PAN
 ========================================================= */
 
 .tv-pan-buttons {
-    display: flex;
+  display: flex;
 
-    gap: 8px;
+  gap: 8px;
 }
 
 .tv-pan-buttons button {
-    width: 64px;
-    height: 40px;
+  width: 64px;
+  height: 40px;
 
-    border: 1px solid #d2dce7;
+  border: 1px solid #d2dce7;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #263750;
+  color: #263750;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-pan-buttons button:hover {
-    background: #f4f7fa;
+  background: #f4f7fa;
 }
 
 .tv-pan-buttons button.active {
-    background: #0868ed;
+  background: #0868ed;
 
-    border-color: #0868ed;
+  border-color: #0868ed;
 
-    color: #ffffff;
+  color: #ffffff;
 }
-
 
 /* =========================================================
    WINDOW / LEVEL HEADING
 ========================================================= */
 
 .tv-tool-heading {
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: space-between;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .tv-tool-heading h3 {
-    margin-bottom: 13px;
+  margin-bottom: 13px;
 }
 
 .tv-reset-btn {
-    width: 32px;
-    height: 32px;
+  width: 32px;
+  height: 32px;
 
-    margin-top: -5px;
+  margin-top: -5px;
 
-    border: 1px solid #d2dce7;
+  border: 1px solid #d2dce7;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #4a5a6e;
+  color: #4a5a6e;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-reset-btn:hover {
-    background: #f4f7fa;
+  background: #f4f7fa;
 }
-
 
 /* =========================================================
    SLIDERS
 ========================================================= */
 
 .tv-slider {
-    margin-bottom: 15px;
+  margin-bottom: 15px;
 }
 
 .tv-slider label {
-    display: block;
+  display: block;
 
-    margin-bottom: 7px;
+  margin-bottom: 7px;
 
-    color: #31425b;
+  color: #31425b;
 
-    font-size: 12px;
+  font-size: 12px;
 }
 
 .tv-slider input[type="range"] {
-    width: 100%;
+  width: 100%;
 
-    height: 4px;
+  height: 4px;
 
-    margin: 0;
+  margin: 0;
 
-    accent-color: #147cff;
+  accent-color: #147cff;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-slider-values {
-    margin-top: 6px;
+  margin-top: 6px;
 
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 
-    color: #78879a;
+  color: #78879a;
 
-    font-size: 10px;
+  font-size: 10px;
 }
-
 
 /* =========================================================
    AUTO WW/WL
 ========================================================= */
 
 .tv-auto-window {
-    height: 35px;
+  height: 35px;
 
-    padding: 0 13px;
+  padding: 0 13px;
 
-    border: 1px solid #cbd6e2;
+  border: 1px solid #cbd6e2;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #263750;
+  color: #263750;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 11px;
+  font-size: 11px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-auto-window:hover {
-    background: #f4f7fa;
+  background: #f4f7fa;
 }
-
 
 /* =========================================================
    ROTATE
 ========================================================= */
 
 .tv-rotate-buttons {
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 
-    gap: 8px;
+  gap: 8px;
 }
 
 .tv-rotate-buttons button {
-    height: 43px;
+  height: 43px;
 
-    border: 1px solid #d2dce7;
+  border: 1px solid #d2dce7;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #263750;
+  color: #263750;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-rotate-buttons button:hover {
-    background: #f4f7fa;
+  background: #f4f7fa;
 }
-
 
 /* =========================================================
    INVERT / CINE
 ========================================================= */
 
 .tv-extra-controls {
-    padding: 15px 4px;
+  padding: 15px 4px;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        1fr 1.25fr;
+  grid-template-columns: 1fr 1.25fr;
 
-    gap: 8px;
+  gap: 8px;
 }
 
 .tv-extra-controls button {
-    height: 40px;
+  height: 40px;
 
-    border: 1px solid #d2dce7;
+  border: 1px solid #d2dce7;
 
-    border-radius: 5px;
+  border-radius: 5px;
 
-    background: #ffffff;
+  background: #ffffff;
 
-    color: #263750;
+  color: #263750;
 
-    font-family: inherit;
+  font-family: inherit;
 
-    font-size: 11px;
+  font-size: 11px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    gap: 7px;
+  gap: 7px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .tv-extra-controls button:hover {
-    background: #f4f7fa;
+  background: #f4f7fa;
 }
 
 .tv-extra-controls button:last-child {
-    justify-content: space-between;
+  justify-content: space-between;
 
-    padding: 0 11px;
+  padding: 0 11px;
 }
-
 
 /* =========================================================
    DISCLAIMER
 ========================================================= */
 
 .tv-dicom-disclaimer {
-    min-height: 65px;
+  min-height: 65px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    padding: 12px 13px;
+  padding: 12px 13px;
 
-    border-top: 1px solid #dfe6ed;
+  border-top: 1px solid #dfe6ed;
 
-    background: #f8fafc;
+  background: #f8fafc;
 
-    display: flex;
-    align-items: flex-start;
+  display: flex;
+  align-items: flex-start;
 
-    gap: 9px;
+  gap: 9px;
 }
 
 .tv-dicom-disclaimer > i {
-    margin-top: 2px;
+  margin-top: 2px;
 
-    color: #e5a900;
+  color: #e5a900;
 
-    font-size: 14px;
+  font-size: 14px;
 }
 
 .tv-dicom-disclaimer div {
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 
-    gap: 4px;
+  gap: 4px;
 }
 
 .tv-dicom-disclaimer strong {
-    color: #33445c;
+  color: #33445c;
 
-    font-size: 10px;
+  font-size: 10px;
 
-    font-weight: 600;
+  font-weight: 600;
 }
 
 .tv-dicom-disclaimer span {
-    color: #788699;
+  color: #788699;
 
-    font-size: 10px;
+  font-size: 10px;
 
-    line-height: 1.4;
+  line-height: 1.4;
 }
-
 
 /* =========================================================
    TABLET
 ========================================================= */
 
 @media (max-width: 1150px) {
+  .tv-dicom-layout {
+    grid-template-columns:
+      210px
+      minmax(0, 1fr)
+      0px;
+  }
 
-    .tv-dicom-layout {
-        grid-template-columns:
-            210px
-            minmax(0, 1fr)
-            0px;
-    }
+  .tv-dicom-image-row {
+    grid-template-columns:
+      18px
+      88px
+      minmax(0, 1fr);
+  }
 
-    .tv-dicom-image-row {
-        grid-template-columns:
-            18px
-            88px
-            minmax(0, 1fr);
-    }
-
-    .tv-dicom-thumb {
-        width: 88px;
-        height: 78px;
-    }
+  .tv-dicom-thumb {
+    width: 88px;
+    height: 78px;
+  }
 }
-
 
 /* =========================================================
    TABLET / SMALL DESKTOP
 ========================================================= */
 
 @media (max-width: 900px) {
+  .tv-dicom-layout {
+    grid-template-columns:
+      200px
+      minmax(0, 1fr);
+  }
 
-    .tv-dicom-layout {
-        grid-template-columns:
-            200px
-            minmax(0, 1fr);
-    }
+  .tv-dicom-tools-panel {
+    grid-column: 1 / -1;
 
-    .tv-dicom-tools-panel {
-        grid-column: 1 / -1;
+    height: auto;
 
-        height: auto;
+    min-height: 0;
+  }
 
-        min-height: 0;
-    }
-
-    .tv-dicom-tools-body {
-        overflow: visible;
-    }
+  .tv-dicom-tools-body {
+    overflow: visible;
+  }
 }
-
 
 /* =========================================================
    MOBILE
 ========================================================= */
 
 @media (max-width: 650px) {
+  /* TOP BAR */
 
-    /* TOP BAR */
+  .tv-dicom-topbar {
+    height: auto;
 
-    .tv-dicom-topbar {
-        height: auto;
+    display: grid;
 
-        display: grid;
+    grid-template-columns: 1fr 1fr;
 
-        grid-template-columns:
-            1fr 1fr;
+    gap: 8px;
+  }
 
-        gap: 8px;
-    }
+  .tv-back-btn {
+    width: 100%;
+  }
 
-    .tv-back-btn {
-        width: 100%;
-    }
+  .tv-dicom-navigation {
+    grid-column: 1 / -1;
 
-    .tv-dicom-navigation {
-        grid-column: 1 / -1;
+    order: 3;
 
-        order: 3;
+    width: 100%;
 
-        width: 100%;
+    justify-content: space-between;
 
-        justify-content: space-between;
+    gap: 8px;
+  }
 
-        gap: 8px;
-    }
+  .tv-dicom-navigation .tv-dicom-btn {
+    flex: 1;
+  }
 
-    .tv-dicom-navigation .tv-dicom-btn {
-        flex: 1;
-    }
+  .tv-dicom-top-actions {
+    width: 100%;
+  }
 
-    .tv-dicom-top-actions {
-        width: 100%;
-    }
+  .tv-thumbnail-toggle {
+    flex: 1;
+  }
 
-    .tv-thumbnail-toggle {
-        flex: 1;
-    }
+  /* MAIN */
 
+  .tv-dicom-layout {
+    display: flex;
 
-    /* MAIN */
+    flex-direction: column;
 
-    .tv-dicom-layout {
-        display: flex;
+    gap: 10px;
+  }
 
-        flex-direction: column;
+  /* SERIES */
 
-        gap: 10px;
-    }
+  .tv-dicom-series-panel {
+    width: 100%;
 
+    height: auto;
 
-    /* SERIES */
+    min-height: 0;
 
-    .tv-dicom-series-panel {
-        width: 100%;
+    max-height: 280px;
+  }
 
-        height: auto;
+  .tv-dicom-image-list {
+    display: flex;
 
-        min-height: 0;
+    gap: 7px;
 
-        max-height: 280px;
-    }
+    overflow-x: auto;
+    overflow-y: hidden;
 
-    .tv-dicom-image-list {
-        display: flex;
+    padding: 8px;
+  }
 
-        gap: 7px;
+  .tv-dicom-image-row {
+    flex: 0 0 165px;
 
-        overflow-x: auto;
-        overflow-y: hidden;
+    margin-bottom: 0;
 
-        padding: 8px;
-    }
+    min-height: 94px;
 
-    .tv-dicom-image-row {
-        flex: 0 0 165px;
+    grid-template-columns:
+      18px
+      82px
+      minmax(0, 1fr);
+  }
 
-        margin-bottom: 0;
+  .tv-dicom-thumb {
+    width: 82px;
 
-        min-height: 94px;
+    height: 74px;
+  }
 
-        grid-template-columns:
-            18px
-            82px
-            minmax(0, 1fr);
-    }
+  /* VIEWPORT */
 
-    .tv-dicom-thumb {
-        width: 82px;
+  .tv-dicom-center {
+    min-height: 0;
+  }
 
-        height: 74px;
-    }
+  .tv-dicom-viewport {
+    height: 65vh;
 
+    min-height: 420px;
 
-    /* VIEWPORT */
+    max-height: 650px;
+  }
 
-    .tv-dicom-center {
-        min-height: 0;
-    }
+  .tv-dicom-orientation {
+    top: 12px;
 
-    .tv-dicom-viewport {
-        height: 65vh;
+    left: 12px;
 
-        min-height: 420px;
+    font-size: 20px;
+  }
 
-        max-height: 650px;
-    }
+  .tv-dicom-patient-info {
+    top: 12px;
 
-    .tv-dicom-orientation {
-        top: 12px;
+    right: 12px;
 
-        left: 12px;
+    font-size: 10px;
+  }
 
-        font-size: 20px;
-    }
+  .tv-dicom-image-info-overlay {
+    left: 12px;
 
-    .tv-dicom-patient-info {
-        top: 12px;
+    bottom: 56px;
 
-        right: 12px;
+    font-size: 10px;
+  }
 
-        font-size: 10px;
-    }
+  .tv-dicom-scale {
+    right: 15px;
+  }
 
-    .tv-dicom-image-info-overlay {
-        left: 12px;
+  .tv-scale-line {
+    height: 100px;
+  }
 
-        bottom: 56px;
+  /* FLOATING TOOLBAR */
 
-        font-size: 10px;
-    }
+  .tv-dicom-floating-tools {
+    left: 8px;
 
-    .tv-dicom-scale {
-        right: 15px;
-    }
+    right: 8px;
 
-    .tv-scale-line {
-        height: 100px;
-    }
+    transform: none;
 
+    max-width: calc(100% - 16px);
 
-    /* FLOATING TOOLBAR */
+    overflow-x: auto;
 
-    .tv-dicom-floating-tools {
-        left: 8px;
+    justify-content: flex-start;
+  }
 
-        right: 8px;
+  .tv-dicom-floating-tools button {
+    width: 36px;
 
-        transform: none;
+    height: 36px;
 
-        max-width: calc(100% - 16px);
+    flex-basis: 36px;
+  }
 
-        overflow-x: auto;
+  /* TOOLS */
 
-        justify-content: flex-start;
-    }
-
-    .tv-dicom-floating-tools button {
-        width: 36px;
-
-        height: 36px;
-
-        flex-basis: 36px;
-    }
-
-
-    /* TOOLS */
-
-    .tv-dicom-tools-panel {
-        width: 100%;
-    }
+  .tv-dicom-tools-panel {
+    width: 100%;
+  }
 }
-
 
 /* =========================================================
    SMALL MOBILE
 ========================================================= */
 
 @media (max-width: 420px) {
+  .tv-dicom-topbar {
+    grid-template-columns: 1fr;
+  }
 
-    .tv-dicom-topbar {
-        grid-template-columns: 1fr;
-    }
+  .tv-dicom-navigation {
+    grid-column: auto;
 
-    .tv-dicom-navigation {
-        grid-column: auto;
+    order: initial;
+  }
 
-        order: initial;
-    }
+  .tv-dicom-top-actions {
+    grid-column: auto;
+  }
 
-    .tv-dicom-top-actions {
-        grid-column: auto;
-    }
+  .tv-dicom-viewport {
+    height: 60vh;
 
-    .tv-dicom-viewport {
-        height: 60vh;
+    min-height: 360px;
+  }
 
-        min-height: 360px;
-    }
+  .tv-dicom-patient-info {
+    font-size: 9px;
+  }
 
-    .tv-dicom-patient-info {
-        font-size: 9px;
-    }
+  .tv-dicom-image-info-overlay {
+    font-size: 9px;
+  }
 
-    .tv-dicom-image-info-overlay {
-        font-size: 9px;
-    }
+  .tv-dicom-image-row {
+    flex-basis: 150px;
+  }
 
-    .tv-dicom-image-row {
-        flex-basis: 150px;
-    }
+  .tv-dicom-thumb {
+    width: 75px;
+  }
 
-    .tv-dicom-thumb {
-        width: 75px;
-    }
+  .tv-dicom-floating-tools {
+    gap: 3px;
 
-    .tv-dicom-floating-tools {
-        gap: 3px;
+    padding: 5px;
+  }
 
-        padding: 5px;
-    }
+  .tv-dicom-floating-tools button {
+    width: 34px;
 
-    .tv-dicom-floating-tools button {
-        width: 34px;
+    height: 34px;
 
-        height: 34px;
-
-        flex-basis: 34px;
-    }
+    flex-basis: 34px;
+  }
 }
 
 .tv-dicom-btn:disabled {
-    background: #f8fafc;
-    border-color: #e5eaf0;
-    color: #b7c2d0;
-    cursor: not-allowed;
+  background: #f8fafc;
+  border-color: #e5eaf0;
+  color: #b7c2d0;
+  cursor: not-allowed;
+}
+
+.tv-dicom-checkbox {
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+  border: 1.5px solid #94a3b8;
+  border-radius: 4px;
+
+  background-color: #fff;
+  cursor: pointer;
+
+  display: grid;
+  place-content: center;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+  left: 6px;
+}
+.tv-dicom-checkbox:hover {
+  border-color: #64748b;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.12);
+}
+
+.tv-dicom-checkbox:checked {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.tv-dicom-checkbox:checked::after {
+  content: "";
+
+  width: 4px;
+  height: 8px;
+
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+.tv-dicom-checkbox:active {
+  transform: scale(0.92);
+}
+
+.tv-dicom-checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* =========================================================
+   TIGERVIEW - SEND TO PACS MODAL
+   ========================================================= */
+
+.tv-pacs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(15, 23, 42, 0.52);
+
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.tv-pacs-modal {
+  width: 100%;
+  max-width: 690px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.18),
+    0 8px 20px rgba(15, 23, 42, 0.08);
+
+  overflow: hidden;
+
+  color: #14213d;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.tv-pacs-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 24px 26px 20px;
+
+  border-bottom: 1px solid #edf1f6;
+}
+
+.tv-pacs-modal-title-wrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.tv-pacs-modal-icon {
+  width: 56px;
+  height: 56px;
+
+  flex: 0 0 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf5ff;
+
+  color: #1464d2;
+
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.tv-pacs-modal-title-wrapper h2 {
+  margin: 0 0 5px;
+
+  font-size: 21px;
+  line-height: 1.3;
+
+  font-weight: 650;
+
+  color: #10203d;
+}
+
+.tv-pacs-modal-title-wrapper p {
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #64748b;
+}
+
+.tv-pacs-modal-close {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+
+  color: #475569;
+
+  font-size: 27px;
+  font-weight: 300;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tv-pacs-modal-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* =========================================================
+   SELECTED IMAGE SUMMARY
+   ========================================================= */
+
+.tv-pacs-selected-summary {
+  margin: 20px 26px 22px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 16px 18px;
+
+  border: 1px solid #e5edf7;
+  border-radius: 9px;
+
+  background: #f6f9fd;
+}
+
+.tv-pacs-summary-icon {
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #eaf2fc;
+
+  color: #1667d9;
+
+  font-size: 24px;
+}
+
+.tv-pacs-summary-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.tv-pacs-summary-content strong {
+  font-size: 16px;
+  font-weight: 650;
+
+  color: #14213d;
+}
+
+.tv-pacs-summary-content span {
+  font-size: 13px;
+  line-height: 1.45;
+
+  color: #64748b;
+}
+
+/* =========================================================
+   SERVER SELECTION
+   ========================================================= */
+
+.tv-pacs-selection-section {
+  padding: 0 26px;
+}
+
+.tv-pacs-section-title {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 15px;
+  font-weight: 650;
+
+  color: #17243e;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.tv-pacs-search {
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0 13px;
+
+  border: 1px solid #d5deea;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tv-pacs-search:focus-within {
+  border-color: #2878e8;
+
+  box-shadow: 0 0 0 3px rgba(37, 116, 230, 0.1);
+}
+
+.tv-pacs-search-icon {
+  color: #64748b;
+
+  font-size: 23px;
+
+  line-height: 1;
+}
+
+.tv-pacs-search input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #17243e;
+
+  font-size: 14px;
+}
+
+.tv-pacs-search input::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   PACS SERVER LIST
+   ========================================================= */
+
+.tv-pacs-server-list {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 9px;
+
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   SERVER ITEM
+   ========================================================= */
+
+.tv-pacs-server-item {
+  position: relative;
+
+  min-height: 78px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 11px 14px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e8edf3;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.tv-pacs-server-item:last-child {
+  border-bottom: none;
+}
+
+.tv-pacs-server-item:hover:not(.disabled) {
+  background: #f8fbff;
+}
+
+.tv-pacs-server-item.selected {
+  background: #f0f7ff;
+}
+
+/* =========================================================
+   HIDE NATIVE RADIO
+   ========================================================= */
+
+.tv-pacs-server-item input {
+  position: absolute;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.tv-pacs-radio {
+  width: 20px;
+  height: 20px;
+
+  flex: 0 0 20px;
+
+  border: 2px solid #b9c8dc;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-pacs-server-item.selected .tv-pacs-radio {
+  border-color: #1473e6;
+}
+
+.tv-pacs-server-item.selected .tv-pacs-radio::after {
+  content: "";
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #1473e6;
+}
+
+/* =========================================================
+   SERVER ICON
+   ========================================================= */
+
+.tv-pacs-server-icon {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #1670df;
+
+  font-size: 22px;
+}
+
+.tv-pacs-server-item.disabled .tv-pacs-server-icon {
+  color: #aab7c7;
+}
+
+/* =========================================================
+   SERVER INFORMATION
+   ========================================================= */
+
+.tv-pacs-server-info {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.tv-pacs-server-info strong {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  color: #17243e;
+}
+
+.tv-pacs-server-info span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 13px;
+
+  color: #64748b;
+}
+
+.tv-pacs-server-item.disabled .tv-pacs-server-info strong,
+.tv-pacs-server-item.disabled .tv-pacs-server-info span {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.tv-pacs-server-status {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 65px;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tv-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+.tv-pacs-server-status.online {
+  color: #059669;
+}
+
+.tv-pacs-server-status.online .tv-status-dot {
+  background: #16b36b;
+}
+
+.tv-pacs-server-status.offline {
+  color: #64748b;
+}
+
+.tv-pacs-server-status.offline .tv-status-dot {
+  background: #94a3b8;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.tv-pacs-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 20px 26px 24px;
+
+  margin-top: 20px;
+
+  border-top: 1px solid #edf1f6;
+}
+
+.tv-pacs-btn {
+  height: 42px;
+
+  padding: 0 20px;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.tv-pacs-btn:active {
+  transform: translateY(1px);
+}
+
+/* Secondary */
+
+.tv-pacs-btn-secondary {
+  min-width: 110px;
+
+  border: 1px solid #d4deea;
+
+  background: #ffffff;
+
+  color: #263957;
+}
+
+.tv-pacs-btn-secondary:hover {
+  background: #f8fafc;
+
+  border-color: #c4d0df;
+}
+
+/* Primary */
+
+.tv-pacs-btn-primary {
+  min-width: 220px;
+
+  border: 1px solid #0969e8;
+
+  background: #0969e8;
+
+  color: #ffffff;
+
+  box-shadow: 0 2px 5px rgba(9, 105, 232, 0.18);
+}
+
+.tv-pacs-btn-primary:hover {
+  background: #075dcc;
+
+  border-color: #075dcc;
+
+  box-shadow: 0 4px 10px rgba(9, 105, 232, 0.2);
+}
+
+.tv-upload-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .tv-pacs-modal-overlay {
+    padding: 12px;
+
+    align-items: center;
+  }
+
+  .tv-pacs-modal {
+    max-height: calc(100vh - 24px);
+
+    border-radius: 10px;
+
+    overflow-y: auto;
+  }
+
+  .tv-pacs-modal-header {
+    padding: 19px 18px 17px;
+  }
+
+  .tv-pacs-modal-title-wrapper {
+    gap: 11px;
+  }
+
+  .tv-pacs-modal-icon {
+    width: 44px;
+    height: 44px;
+
+    flex-basis: 44px;
+
+    font-size: 22px;
+  }
+
+  .tv-pacs-modal-title-wrapper h2 {
+    font-size: 18px;
+  }
+
+  .tv-pacs-modal-title-wrapper p {
+    font-size: 12px;
+  }
+
+  .tv-pacs-modal-close {
+    width: 30px;
+    height: 30px;
+
+    font-size: 24px;
+  }
+
+  .tv-pacs-selected-summary {
+    margin: 16px 18px 19px;
+
+    padding: 13px;
+
+    gap: 11px;
+  }
+
+  .tv-pacs-summary-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-basis: 38px;
+
+    font-size: 20px;
+  }
+
+  .tv-pacs-summary-content strong {
+    font-size: 14px;
+  }
+
+  .tv-pacs-summary-content span {
+    font-size: 12px;
+  }
+
+  .tv-pacs-selection-section {
+    padding: 0 18px;
+  }
+
+  .tv-pacs-section-title {
+    font-size: 14px;
+  }
+
+  .tv-pacs-search {
+    height: 40px;
+  }
+
+  .tv-pacs-search input {
+    font-size: 13px;
+  }
+
+  .tv-pacs-server-item {
+    min-height: 68px;
+
+    gap: 9px;
+
+    padding: 9px 10px;
+  }
+
+  .tv-pacs-radio {
+    width: 18px;
+    height: 18px;
+
+    flex-basis: 18px;
+  }
+
+  .tv-pacs-server-item.selected .tv-pacs-radio::after {
+    width: 8px;
+    height: 8px;
+  }
+
+  .tv-pacs-server-icon {
+    width: 28px;
+    height: 28px;
+
+    flex-basis: 28px;
+
+    font-size: 19px;
+  }
+
+  .tv-pacs-server-info strong {
+    font-size: 13px;
+  }
+
+  .tv-pacs-server-info span {
+    font-size: 11px;
+  }
+
+  .tv-pacs-server-status {
+    min-width: auto;
+
+    font-size: 11px;
+
+    gap: 5px;
+  }
+
+  .tv-status-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .tv-pacs-modal-footer {
+    padding: 16px 18px 18px;
+
+    margin-top: 16px;
+  }
+
+  .tv-pacs-btn {
+    height: 40px;
+
+    padding: 0 14px;
+
+    font-size: 13px;
+  }
+
+  .tv-pacs-btn-secondary {
+    min-width: 90px;
+  }
+
+  .tv-pacs-btn-primary {
+    min-width: 0;
+
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   VERY SMALL DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+  .tv-pacs-server-status {
+    font-size: 0;
+  }
+
+  .tv-pacs-server-status .tv-status-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .tv-pacs-server-item {
+    gap: 7px;
+  }
+
+  .tv-pacs-modal-footer {
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+  }
+
+  .tv-pacs-btn-secondary,
+  .tv-pacs-btn-primary {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   PACS RESULT MODAL
+   ========================================================= */
+
+.tv-pacs-result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.tv-pacs-result-modal {
+  width: 100%;
+  max-width: 700px;
+  max-height: calc(100vh - 48px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.18),
+    0 4px 14px rgba(15, 23, 42, 0.08);
+
+  overflow: hidden;
+
+  color: #14213d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.tv-pacs-result-header {
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.tv-pacs-result-header h2 {
+  margin: 0;
+
+  color: #14213d;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tv-pacs-result-close {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  background: transparent;
+
+  color: #30476a;
+
+  font-size: 28px;
+  font-weight: 300;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  border-radius: 6px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.tv-pacs-result-close:hover {
+  background: #f3f6fa;
+  color: #14213d;
+}
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
+
+.tv-pacs-result-success {
+  margin: 16px 20px 0;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 13px 15px;
+
+  background: #ecfbf4;
+
+  border: 1px solid #b9efd3;
+  border-radius: 7px;
+
+  box-sizing: border-box;
+}
+
+.tv-pacs-result-success-icon {
+  width: 27px;
+  height: 27px;
+
+  flex: 0 0 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #10a968;
+  border-radius: 50%;
+
+  color: #0a9c5c;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tv-pacs-result-success-title {
+  margin-bottom: 2px;
+
+  color: #079957;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tv-pacs-result-success-text {
+  color: #385775;
+
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.tv-pacs-result-section {
+  padding: 0 20px;
+}
+
+.tv-pacs-result-section h3 {
+  margin: 17px 0 11px;
+
+  color: #172746;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   SUMMARY CARDS
+   ========================================================= */
+
+.tv-pacs-summary-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.tv-pacs-summary-card {
+  min-height: 68px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 10px 12px;
+
+  border-radius: 7px;
+
+  box-sizing: border-box;
+}
+
+.tv-summary-neutral {
+  background: #f5f8fc;
+  border: 1px solid #dce6f0;
+}
+
+.tv-summary-success {
+  background: #ecfbf4;
+  border: 1px solid #bcefd5;
+}
+
+.tv-summary-info {
+  background: #edf5ff;
+  border: 1px solid #c4dcff;
+}
+
+.tv-summary-warning {
+  background: #fff8eb;
+  border: 1px solid #ffe0a5;
+}
+
+.tv-summary-danger {
+  background: #fff0f1;
+  border: 1px solid #ffc9cd;
+}
+
+/* Summary Icon */
+
+.tv-summary-icon {
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.tv-summary-neutral .tv-summary-icon {
+  color: #49617e;
+}
+
+.tv-summary-success .tv-summary-icon {
+  color: #08a35e;
+}
+
+.tv-summary-info .tv-summary-icon {
+  color: #1469e8;
+}
+
+.tv-summary-warning .tv-summary-icon {
+  color: #e89400;
+}
+
+.tv-summary-danger .tv-summary-icon {
+  color: #ed2f35;
+}
+
+/* Summary Text */
+
+.tv-summary-number {
+  margin-bottom: 2px;
+
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+
+  color: #172746;
+}
+
+.tv-summary-success .tv-summary-number {
+  color: #079957;
+}
+
+.tv-summary-info .tv-summary-number {
+  color: #075fc9;
+}
+
+.tv-summary-warning .tv-summary-number {
+  color: #d98200;
+}
+
+.tv-summary-danger .tv-summary-number {
+  color: #e3272e;
+}
+
+.tv-summary-label {
+  color: #405776;
+
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   DETAILS TABLE
+   ========================================================= */
+
+.tv-pacs-details-section {
+  margin-top: 1px;
+}
+
+.tv-pacs-result-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid #e1e8f0;
+  border-radius: 7px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #bdc9d8 transparent;
+}
+
+.tv-pacs-result-table {
+  width: 100%;
+
+  min-width: 620px;
+
+  border-collapse: collapse;
+
+  font-size: 12.5px;
+}
+
+.tv-pacs-result-table thead {
+  background: #f7f9fc;
+}
+
+.tv-pacs-result-table th {
+  padding: 9px 12px;
+
+  color: #4a607d;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+
+  white-space: nowrap;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tv-pacs-result-table td {
+  padding: 9px 12px;
+
+  color: #30476a;
+
+  border-bottom: 1px solid #edf1f5;
+
+  vertical-align: middle;
+}
+
+.tv-pacs-result-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tv-pacs-result-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.tv-pacs-result-table th:first-child,
+.tv-pacs-result-table td:first-child {
+  width: 32px;
+}
+
+.tv-pacs-result-table th:nth-child(2),
+.tv-pacs-result-table td:nth-child(2) {
+  width: 105px;
+}
+
+.tv-pacs-result-table th:nth-child(3),
+.tv-pacs-result-table td:nth-child(3) {
+  width: 150px;
+}
+
+/* Image ID */
+
+.tv-image-id {
+  color: #1d3557;
+  font-weight: 500;
+}
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.tv-image-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  white-space: nowrap;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tv-status-icon {
+  width: 17px;
+  height: 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tv-status-success {
+  color: #08a35e;
+}
+
+.tv-status-success .tv-status-icon {
+  border: 1.5px solid #08a35e;
+}
+
+.tv-status-warning {
+  color: #dc8a00;
+}
+
+.tv-status-warning .tv-status-icon {
+  border: 1.5px solid #dc8a00;
+}
+
+.tv-status-danger {
+  color: #ed3035;
+}
+
+.tv-status-danger .tv-status-icon {
+  border: 1.5px solid #ed3035;
+}
+
+/* =========================================================
+   INFORMATION MESSAGE
+   ========================================================= */
+
+.tv-pacs-result-info {
+  margin: 16px 20px 0;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 11px 13px;
+
+  background: #f2f7ff;
+
+  border: 1px solid #cfe1ff;
+  border-radius: 7px;
+
+  box-sizing: border-box;
+}
+
+.tv-pacs-result-info-icon {
+  width: 26px;
+  height: 26px;
+
+  flex: 0 0 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #1475ed;
+  border-radius: 50%;
+
+  color: #1475ed;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tv-pacs-result-info-title {
+  margin-bottom: 2px;
+
+  color: #155fc0;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tv-pacs-result-info-text {
+  color: #425c7d;
+
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.tv-pacs-result-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 15px 20px 18px;
+}
+
+.tv-pacs-result-close-btn {
+  min-width: 105px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 18px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: #0969ed;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tv-pacs-result-close-btn:hover {
+  background: #075bd0;
+
+  box-shadow: 0 3px 8px rgba(9, 105, 237, 0.2);
+}
+
+.tv-pacs-result-close-btn span {
+  font-size: 19px;
+  font-weight: 300;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .tv-pacs-result-overlay {
+    align-items: center;
+
+    padding: 14px;
+  }
+
+  .tv-pacs-result-modal {
+    max-height: calc(100vh - 28px);
+
+    border-radius: 10px;
+  }
+
+  .tv-pacs-result-header {
+    min-height: 58px;
+
+    padding: 0 16px;
+  }
+
+  .tv-pacs-result-header h2 {
+    font-size: 18px;
+  }
+
+  .tv-pacs-result-success {
+    margin: 13px 16px 0;
+
+    padding: 11px 12px;
+  }
+
+  .tv-pacs-result-section {
+    padding: 0 16px;
+  }
+
+  .tv-pacs-result-section h3 {
+    margin-top: 15px;
+    margin-bottom: 9px;
+
+    font-size: 16px;
+  }
+
+  .tv-pacs-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .tv-pacs-summary-card {
+    min-height: 62px;
+
+    padding: 8px 10px;
+  }
+
+  .tv-summary-icon {
+    width: 32px;
+    height: 32px;
+
+    flex-basis: 32px;
+
+    font-size: 17px;
+  }
+
+  .tv-summary-number {
+    font-size: 19px;
+  }
+
+  .tv-summary-label {
+    font-size: 11px;
+  }
+
+  .tv-pacs-result-info {
+    margin: 14px 16px 0;
+  }
+
+  .tv-pacs-result-footer {
+    padding: 13px 16px 15px;
+  }
+
+  .tv-pacs-result-close-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .tv-pacs-result-overlay {
+    padding: 8px;
+  }
+
+  .tv-pacs-result-modal {
+    max-height: calc(100vh - 16px);
+
+    border-radius: 9px;
+  }
+
+  .tv-pacs-result-header {
+    padding: 0 13px;
+  }
+
+  .tv-pacs-result-header h2 {
+    font-size: 17px;
+  }
+
+  .tv-pacs-result-success {
+    margin: 10px 13px 0;
+  }
+
+  .tv-pacs-result-section {
+    padding: 0 13px;
+  }
+
+  .tv-pacs-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tv-pacs-result-info {
+    margin-left: 13px;
+    margin-right: 13px;
+  }
+
+  .tv-pacs-result-footer {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
 }

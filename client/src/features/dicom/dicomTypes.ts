@@ -39,3 +39,29 @@ export interface DicomFile {
   seriesName: string | null;
   seriesNumber: number | null;
 }
+
+export interface PacsServer {
+  id: number;
+  name: string;
+  pacsServerAddress: string;
+}
+
+export interface SendDicomToPacsRequest {
+  pacsServerId: number;
+  dicomImageIds: number[];
+}
+
+export interface SendDicomToPacsResponse {
+  totalSelected: number;
+  jobsCreated: number;
+  retried: number;
+  alreadySent: number;
+  alreadyQueued: number;
+  notFound: number;
+
+  queuedImageIds: number[];
+  retriedImageIds: number[];
+  alreadySentImageIds: number[];
+  alreadyQueuedImageIds: number[];
+  notFoundImageIds: number[];
+}
